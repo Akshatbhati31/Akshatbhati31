@@ -136,240 +136,169 @@ function baseMotionCss(animated) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. HERO BANNER (Inbesat-scale 1200x360, giant 118px Cinzel AKSHAT + Motion)
+// 1. HERO BANNER — Asymmetric Editorial Observatory Plate (no AI tells)
 // ---------------------------------------------------------------------------
 async function renderHero(config, t, mode, animated = true) {
   const W = 1200;
   const H = 360;
-  const titleText = config.name.toUpperCase();
-  const subText = config.tagline;
-  const badgeText = `ESTATE OF @${config.username.toUpperCase()}  ·  BUILD · SHIP · SCALE`;
+  const titleText = config.name;
+  const handle = `@${config.username}`;
+  const summary = 'Engineering Physics at DTU.';
+  const summary2 = 'Building AI systems that ship.';
+  const coords = '28.75° N, 77.12° E  ·  New Delhi';
 
   const fonts = [
-    await fontFaceCss('Cinzel', 900, 'cinzel900', titleText),
-    await fontFaceCss('JetBrains Mono', 600, 'mono600', badgeText + subText)
+    await fontFaceCss('Cinzel', 700, 'cinzel700', titleText),
+    await fontFaceCss('Inter', 400, 'inter400', summary + ' ' + summary2),
+    await fontFaceCss('JetBrains Mono', 400, 'mono400', handle + ' ' + coords),
+    await fontFaceCss('JetBrains Mono', 600, 'mono600', handle)
   ].join('\n');
 
+  const isDark = mode === 'dark';
+  const bgA = isDark ? '#0c1018' : '#f7f2e7';
+  const bgB = isDark ? '#111723' : '#ede4d1';
+  const plateBg = isDark ? '#090d14' : '#e6dac1';
+  const ink = isDark ? '#f3efe6' : '#1d1812';
+  const muted = isDark ? '#9ea8b8' : '#574a38';
+  const accent = isDark ? '#d9b15f' : '#8d6218';
+  const rule = isDark ? 'rgba(217,177,95,0.22)' : 'rgba(141,98,24,0.25)';
+
+  // Quiet starfield strictly inside the right observatory window (x: 700..1180)
   let stars = '';
-  for (let i = 0; i < 96; i++) {
-    const sx = ((i * 197 + 41) % (W - 40)) + 20;
-    const sy = ((i * 89 + 17) % 230) + 12;
-    const sr = i % 9 === 0 ? 2.3 : i % 3 === 0 ? 1.35 : 0.85;
-    const op = (0.24 + ((i * 13) % 62) / 100).toFixed(2);
-    const delay = ((i * 0.29) % 4.2).toFixed(2);
-    const cls = animated && i % 3 === 0 ? ` class="twinkle" style="--d:${delay}s"` : '';
-    const fill = mode === 'dark' ? '#f8e6b4' : '#b38632';
-    stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${fill}" opacity="${op}"${cls}/>`;
-    if (i % 15 === 0) {
-      stars += `<path d="M${sx - 7} ${sy} L${sx + 7} ${sy} M${sx} ${sy - 7} L${sx} ${sy + 7}" stroke="${fill}" stroke-width="0.7" opacity="0.45"${cls}/>`;
-    }
+  for (let i = 0; i < 42; i++) {
+    const sx = 720 + ((i * 113 + 29) % 452);
+    const sy = 22 + ((i * 71 + 13) % 210);
+    const sr = i % 9 === 0 ? 1.8 : i % 3 === 0 ? 1.2 : 0.75;
+    const op = (0.28 + ((i * 17) % 58) / 100).toFixed(2);
+    const delay = ((i * 0.43) % 4.5).toFixed(2);
+    const cls = animated && i % 4 === 0 ? ` class="tw" style="--d:${delay}s"` : '';
+    stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${isDark ? '#f4e6c0' : '#8d6218'}" opacity="${op}"${cls}/>`;
   }
 
-  const constellations = `
-    <g stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" stroke-width="0.7" fill="none" opacity="${mode === 'dark' ? '0.22' : '0.26'}"${animated ? ' class="constel"' : ''}>
-      <polyline points="104,68 158,48 212,82 264,56 312,92"/>
-      <polyline points="908,64 964,90 1024,52 1082,82 1130,50"/>
-      <circle cx="104" cy="68" r="2.2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-      <circle cx="212" cy="82" r="2.4" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-      <circle cx="312" cy="92" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-      <circle cx="964" cy="90" r="2.4" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-      <circle cx="1082" cy="82" r="2.2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-    </g>
-  `;
-
+  // Brass astrolabe tick marks around observatory reticle (cx=965, cy=148)
   let ticks = '';
-  for (let a = 0; a < 360; a += 15) {
+  for (let a = 0; a < 360; a += 10) {
     const rad = (a * Math.PI) / 180;
-    const r1 = a % 45 === 0 ? 142 : 149;
-    const r2 = 156;
-    const x1 = (600 + r1 * Math.cos(rad)).toFixed(1);
-    const y1 = (178 + r1 * Math.sin(rad)).toFixed(1);
-    const x2 = (600 + r2 * Math.cos(rad)).toFixed(1);
-    const y2 = (178 + r2 * Math.sin(rad)).toFixed(1);
-    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}" stroke-width="${a % 45 === 0 ? '1.4' : '0.8'}"/>`;
+    const r1 = a % 30 === 0 ? 94 : 100;
+    const r2 = 105;
+    const x1 = (965 + r1 * Math.cos(rad)).toFixed(1);
+    const y1 = (148 + r1 * Math.sin(rad)).toFixed(1);
+    const x2 = (965 + r2 * Math.cos(rad)).toFixed(1);
+    const y2 = (148 + r2 * Math.sin(rad)).toFixed(1);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${accent}" stroke-width="${a % 30 === 0 ? '1.2' : '0.7'}" opacity="${a % 30 === 0 ? '0.65' : '0.32'}"/>`;
   }
 
-  let embers = '';
-  for (let i = 0; i < 24; i++) {
-    const ex = 48 + ((i * 51) % (W - 96));
-    const ey = 255 + ((i * 23) % 82);
-    const er = (1.4 + (i % 3) * 0.8).toFixed(1);
-    const dur = (4.2 + (i % 5) * 1.1).toFixed(1);
-    const delay = ((i * 0.37) % 4.5).toFixed(2);
-    const cls = animated ? ` class="ember" style="animation-duration:${dur}s;animation-delay:${delay}s"` : '';
-    embers += `<circle cx="${ex}" cy="${ey}" r="${er}" fill="#f3d58d" opacity="0.65"${cls}/>`;
-  }
-
-  const shootingStars = animated
-    ? `<g stroke-linecap="round">
-        <line x1="160" y1="34" x2="290" y2="70" stroke="url(#meteor)" stroke-width="2" class="meteor m1"/>
-        <line x1="760" y1="22" x2="890" y2="60" stroke="url(#meteor)" stroke-width="1.7" class="meteor m2"/>
-      </g>`
-    : '';
-
-  const windows = [
-    [138, 224], [138, 244], [160, 214], [160, 236], [182, 230], [218, 244],
-    [982, 238], [1006, 218], [1006, 240], [1034, 208], [1034, 232], [1058, 226], [1082, 244]
+  // Warm amber slit windows in the observatory ridge
+  const wins = [
+    [838, 256], [838, 272], [858, 246], [892, 266],
+    [1036, 250], [1036, 268], [1058, 242], [1096, 260], [1114, 276]
   ]
     .map(([wx, wy], i) => {
-      const cls = animated ? ` class="lantern" style="--d:${(i * 0.41).toFixed(2)}s"` : '';
-      return `<rect x="${wx}" y="${wy}" width="4.5" height="7" rx="1.2" fill="#f3d58d" opacity="0.9"${cls}/>`;
+      const cls = animated ? ` class="ln" style="--d:${(i * 0.55).toFixed(2)}s"` : '';
+      return `<rect x="${wx}" y="${wy}" width="3.5" height="7" rx="0.8" fill="#e9c87a" opacity="0.85"${cls}/>`;
     })
     .join('');
 
   const animCss = animated
     ? `
-    ${baseMotionCss(true)}
-    .twinkle { animation: tw 3.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes tw { 0%,100% { opacity: 0.14; } 50% { opacity: 1; } }
-    .constel { animation: co 6.5s ease-in-out infinite; }
-    @keyframes co { 0%,100% { opacity: 0.12; } 50% { opacity: 0.38; } }
-    .lantern { animation: ln 3.9s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes ln { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
-    .ember { animation: em 5s ease-in-out infinite; }
-    @keyframes em { 0% { opacity: 0; transform: translate(0,0); } 28% { opacity: 0.9; } 70% { opacity: 0.45; } 100% { opacity: 0; transform: translate(12px,-98px); } }
-    .orbit { transform-origin: 600px 178px; animation: orb 26s linear infinite; }
-    .orbit-rev { transform-origin: 600px 178px; animation: orbR 40s linear infinite; }
-    @keyframes orb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes orbR { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    .sweep { animation: sw 6.2s ease-in-out infinite; }
-    @keyframes sw { 0% { transform: translateX(-360px) skewX(-18deg); opacity: 0; } 20% { opacity: 0.2; } 46% { transform: translateX(1340px) skewX(-18deg); opacity: 0; } 100% { transform: translateX(1340px) skewX(-18deg); opacity: 0; } }
-    .meteor { opacity: 0; }
-    .m1 { animation: mt 7.5s ease-in infinite 1.2s; }
-    .m2 { animation: mt 9.2s ease-in infinite 4.4s; }
-    @keyframes mt { 0% { opacity: 0; transform: translate(-120px,-35px); } 6% { opacity: 0.95; } 18% { opacity: 0; transform: translate(190px,56px); } 100% { opacity: 0; transform: translate(190px,56px); } }
-    .mist-drift { animation: md 16s ease-in-out infinite; }
-    @keyframes md { 0%,100% { transform: translateX(-20px); } 50% { transform: translateX(20px); } }
+    .tw { animation: tw 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes tw { 0%,100% { opacity: 0.18; } 50% { opacity: 0.95; } }
+    .ln { animation: ln 4.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes ln { 0%,100% { opacity: 0.38; } 50% { opacity: 1; } }
+    .dial { transform-origin: 965px 148px; animation: spin 64s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .meteor { opacity: 0; animation: mt 11s ease-in infinite 2.5s; }
+    @keyframes mt { 0% { opacity: 0; transform: translate(-80px,-28px); } 5% { opacity: 0.9; } 14% { opacity: 0; transform: translate(120px,42px); } 100% { opacity: 0; transform: translate(120px,42px); } }
+    .rv { animation: rv 0.8s cubic-bezier(.2,.7,.2,1) both; }
+    @keyframes rv { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
   `
     : '';
 
-  const skyTop = mode === 'dark' ? '#070b12' : '#efe7d4';
-  const skyMid = mode === 'dark' ? '#0d1320' : '#f7f1e3';
-  const skyBot = mode === 'dark' ? '#161f33' : '#e5d4ae';
-  const mtnFar = mode === 'dark' ? '#0f172a' : '#d9c59d';
-  const mtnMid = mode === 'dark' ? '#0b101b' : '#c7ae7e';
-  const mtnNear = mode === 'dark' ? '#070a11' : '#b39562';
-  const castle = mode === 'dark' ? '#0a0f1a' : '#4a3820';
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titleText)} — ${esc(subText)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titleText)} — ${esc(summary)} ${esc(summary2)}">
   <defs>
     <style>${fonts}${animCss}</style>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${skyTop}"/>
-      <stop offset="55%" stop-color="${skyMid}"/>
-      <stop offset="100%" stop-color="${skyBot}"/>
-    </linearGradient>
-    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f3d58d" stop-opacity="${mode === 'dark' ? '0.32' : '0.45'}"/>
-      <stop offset="45%" stop-color="#d4a853" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="goldTitle" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${mode === 'dark' ? '#fff4cf' : '#7a520e'}"/>
-      <stop offset="50%" stop-color="${mode === 'dark' ? '#e5be67' : '#9a6b19'}"/>
-      <stop offset="100%" stop-color="${mode === 'dark' ? '#b38632' : '#5e3d06'}"/>
-    </linearGradient>
-    <linearGradient id="goldRule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#d4a853" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#d4a853" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="${mode === 'dark' ? '#1e293b' : '#fff8ea'}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="${mode === 'dark' ? '#090d14' : '#e8d7b2'}" stop-opacity="0.9"/>
+    <linearGradient id="bgMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${bgA}"/>
+      <stop offset="100%" stop-color="${bgB}"/>
     </linearGradient>
     <linearGradient id="meteor" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f3d58d" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#fff8de" stop-opacity="0.95"/>
+      <stop offset="0%" stop-color="${accent}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f8ecc9" stop-opacity="0.95"/>
     </linearGradient>
-    <filter id="goldShadow" x="-10%" y="-20%" width="120%" height="150%">
-      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="${mode === 'dark' ? '#000000' : '#b38632'}" flood-opacity="${mode === 'dark' ? '0.88' : '0.28'}"/>
-    </filter>
-    <clipPath id="heroClip"><rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="14"/></clipPath>
+    <linearGradient id="ridgeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${isDark ? '#101827' : '#cbb996'}"/>
+      <stop offset="100%" stop-color="${isDark ? '#070a10' : '#b29d76'}"/>
+    </linearGradient>
+    <mask id="crescentMask">
+      <rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>
+      <circle cx="979" cy="136" r="30" fill="#000000"/>
+    </mask>
+    <clipPath id="cardClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12"/></clipPath>
+    <clipPath id="obsClip"><rect x="692" y="1" width="${W - 693}" height="${H - 2}"/></clipPath>
   </defs>
 
-  <g clip-path="url(#heroClip)">
-    <rect width="${W}" height="${H}" fill="url(#sky)"/>
-    ${stars}
-    ${constellations}
-    ${shootingStars}
+  <g clip-path="url(#cardClip)">
+    <!-- Base editorial surface -->
+    <rect width="${W}" height="${H}" fill="url(#bgMain)"/>
 
-    <!-- Astrolabe / Physics Orbital Geometry -->
-    <g opacity="${mode === 'dark' ? '0.32' : '0.35'}" stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" fill="none">
-      <ellipse cx="600" cy="178" rx="360" ry="118" stroke-width="1" stroke-dasharray="5 8" transform="rotate(-8 600 178)"/>
-      <ellipse cx="600" cy="178" rx="276" ry="90" stroke-width="1" transform="rotate(11 600 178)"/>
-      <circle cx="600" cy="178" r="156" stroke-width="0.9" stroke-dasharray="2 6"/>
-      <g class="${animated ? 'orbit-rev' : ''}">${ticks}</g>
-      <g class="${animated ? 'orbit' : ''}">
-        <circle cx="600" cy="22" r="4.2" fill="${mode === 'dark' ? '#fff1c2' : '#9a6b19'}"/>
-        <circle cx="600" cy="334" r="2.8" fill="${mode === 'dark' ? '#e5be67' : '#b38632'}"/>
-        <circle cx="444" cy="178" r="2.6" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+    <!-- Subtle engraved left accent edge -->
+    <rect x="0" y="0" width="5" height="${H}" fill="${accent}"/>
+
+    <!-- Right observatory plate -->
+    <g clip-path="url(#obsClip)">
+      <rect x="692" y="0" width="${W - 692}" height="${H}" fill="${plateBg}"/>
+      ${stars}
+
+      <!-- One calm shooting star -->
+      ${animated ? `<line x1="780" y1="42" x2="870" y2="74" stroke="url(#meteor)" stroke-width="1.5" stroke-linecap="round" class="meteor"/>` : ''}
+
+      <!-- Brass astrolabe reticle -->
+      <g fill="none">
+        <circle cx="965" cy="148" r="105" stroke="${accent}" stroke-width="0.9" opacity="0.28"/>
+        <circle cx="965" cy="148" r="68" stroke="${accent}" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.32"/>
+        <g class="${animated ? 'dial' : ''}">${ticks}</g>
+        <!-- True crosshairs -->
+        <line x1="965" y1="30" x2="965" y2="52" stroke="${accent}" stroke-width="0.8" opacity="0.4"/>
+        <line x1="965" y1="244" x2="965" y2="266" stroke="${accent}" stroke-width="0.8" opacity="0.4"/>
       </g>
-      <g class="${animated ? 'orbit-rev' : ''}">
-        <circle cx="756" cy="178" r="3.2" fill="${mode === 'dark' ? '#38bdf8' : '#b38632'}" opacity="0.9"/>
+
+      <!-- Clean true-masked crescent moon (no hard flat cutout disc) -->
+      <circle cx="965" cy="148" r="32" fill="${isDark ? '#f2dfb0' : '#c69a40'}" mask="url(#crescentMask)" opacity="0.92"/>
+
+      <!-- Minimal mountain & observatory silhouette -->
+      <path d="M692 292 L765 248 L825 268 L890 228 L965 256 L1042 220 L1118 250 L1200 226 L1200 360 L692 360 Z" fill="${isDark ? '#0e1522' : '#d8c8a8'}"/>
+      <g fill="url(#ridgeGrad)">
+        <!-- Left watchtower -->
+        <rect x="830" y="242" width="22" height="72"/>
+        <polygon points="826,242 841,208 856,242"/>
+        <rect x="852" y="232" width="24" height="82"/>
+        <rect x="876" y="254" width="38" height="60"/>
+        <!-- Right observatory dome -->
+        <rect x="1028" y="236" width="36" height="78"/>
+        <path d="M1028 236 A18 18 0 0 1 1064 236 Z"/>
+        <line x1="1046" y1="218" x2="1046" y2="202" stroke="${isDark ? '#101827' : '#b29d76'}" stroke-width="2"/>
+        <rect x="1064" y="250" width="22" height="64"/>
+        <rect x="1086" y="244" width="38" height="70"/>
       </g>
+      ${wins}
+      <path d="M692 318 Q840 296 990 314 Q1100 326 1200 306 L1200 360 L692 360 Z" fill="${isDark ? '#070a10' : '#b39e79'}"/>
     </g>
 
-    <circle cx="600" cy="166" r="210" fill="url(#moonGlow)"/>
-    <circle cx="910" cy="84" r="32" fill="#f3d58d" opacity="${mode === 'dark' ? '0.18' : '0.32'}"/>
-    <circle cx="910" cy="84" r="20" fill="${mode === 'dark' ? '#fae3a3' : '#d4a853'}" opacity="0.88"/>
-    <circle cx="919" cy="78" r="18" fill="${skyTop}"/>
+    <!-- Crisp vertical divider between typography and observatory plate -->
+    <line x1="692" y1="24" x2="692" y2="${H - 24}" stroke="${rule}" stroke-width="1"/>
 
-    <path d="M0 282 L95 224 L185 256 L295 198 L405 260 L525 232 L640 264 L765 214 L885 252 L1000 192 L1115 236 L1200 208 L1200 360 L0 360 Z" fill="${mtnFar}"/>
-    <path d="M0 298 L120 250 L245 278 L365 242 L510 286 L680 272 L830 238 L955 272 L1090 232 L1200 262 L1200 360 L0 360 Z" fill="${mtnMid}"/>
-
-    <g fill="${castle}">
-      <rect x="128" y="212" width="24" height="106"/>
-      <polygon points="124,212 140,164 156,212"/>
-      <rect x="150" y="196" width="28" height="122"/>
-      <polygon points="146,196 164,146 182,196"/>
-      <rect x="176" y="218" width="22" height="100"/>
-      <polygon points="173,218 187,180 201,218"/>
-      <rect x="198" y="242" width="54" height="76"/>
-      <path d="M252 262 Q292 248 332 268 L332 298 L316 298 A16 16 0 0 0 284 298 L268 298 L252 298 Z"/>
-    </g>
-
-    <g fill="${castle}">
-      <rect x="972" y="226" width="26" height="94"/>
-      <polygon points="969,226 985,188 1001,226"/>
-      <rect x="996" y="200" width="30" height="120"/>
-      <polygon points="992,200 1011,152 1030,200"/>
-      <rect x="1024" y="188" width="34" height="132"/>
-      <path d="M1024 188 A17 17 0 0 1 1058 188 Z"/>
-      <line x1="1041" y1="171" x2="1041" y2="150" stroke="${castle}" stroke-width="2.5"/>
-      <rect x="1058" y="214" width="24" height="106"/>
-      <polygon points="1055,214 1070,180 1085,214"/>
-      <rect x="1080" y="234" width="34" height="86"/>
-    </g>
-
-    ${windows}
-    ${embers}
-
-    <path d="M0 318 Q180 278 390 306 Q610 332 820 300 Q1020 276 1200 306 L1200 360 L0 360 Z" fill="${mtnNear}"/>
-    <g class="${animated ? 'mist-drift' : ''}">
-      <ellipse cx="260" cy="326" rx="340" ry="38" fill="${mode === 'dark' ? '#1b263b' : '#fff8ea'}" opacity="0.32"/>
-      <ellipse cx="920" cy="322" rx="360" ry="42" fill="${mode === 'dark' ? '#1b263b' : '#fff8ea'}" opacity="0.28"/>
-    </g>
-    <rect x="0" y="220" width="${W}" height="140" fill="url(#mist)"/>
-    <rect x="140" y="2" width="920" height="1.5" fill="url(#goldRule)" opacity="0.88"/>
-    ${animated ? `<rect x="0" y="0" width="120" height="${H}" fill="${mode === 'dark' ? '#f3d58d' : '#ffffff'}" class="sweep" pointer-events="none"/>` : ''}
-
-    <g stroke="${t.border}" stroke-width="1.8" fill="none" opacity="0.8">
-      <path d="M20 48 L20 20 L48 20"/>
-      <path d="M${W - 48} 20 L${W - 20} 20 L${W - 20} 48"/>
-      <path d="M20 ${H - 48} L20 ${H - 20} L48 ${H - 20}"/>
-      <path d="M${W - 48} ${H - 20} L${W - 20} ${H - 20} L${W - 20} ${H - 48}"/>
-    </g>
-
-    <!-- Inbesat-scale Typography -->
-    <g class="${animated ? 'rv' : ''}" text-anchor="middle">
-      <text x="600" y="92" font-family="JetBrains Mono, monospace" font-size="16.5" font-weight="600" letter-spacing="3" fill="${mode === 'dark' ? '#e5be67' : '#8a5d12'}">${esc(badgeText)}</text>
-      <text x="600" y="206" font-family="Cinzel, Georgia, serif" font-size="118" font-weight="900" letter-spacing="14" fill="url(#goldTitle)" filter="url(#goldShadow)">${esc(titleText)}</text>
-      <rect x="330" y="228" width="540" height="2" fill="url(#goldRule)"/>
-      <text x="600" y="268" font-family="JetBrains Mono, monospace" font-size="20.5" font-weight="600" letter-spacing="1.2" fill="${mode === 'dark' ? '#e2e8f0' : '#3a2b18'}">${esc(subText)}</text>
+    <!-- Left-aligned editorial typography (zero overlaps, confident hierarchy) -->
+    <g class="${animated ? 'rv' : ''}">
+      <text x="58" y="76" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="${accent}">${esc(handle)}</text>
+      <text x="56" y="182" font-family="Cinzel, Georgia, serif" font-size="108" font-weight="700" letter-spacing="3" fill="${ink}">${esc(titleText)}</text>
+      <text x="58" y="236" font-family="Inter, sans-serif" font-size="22" font-weight="400" fill="${muted}">${esc(summary)}</text>
+      <text x="58" y="266" font-family="Inter, sans-serif" font-size="22" font-weight="400" fill="${muted}">${esc(summary2)}</text>
+      <text x="58" y="318" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="400" fill="${accent}" opacity="0.82">${esc(coords)}</text>
     </g>
   </g>
-  <rect x="1.5" y="1.5" width="${W - 3}" height="${H - 3}" rx="14" fill="none" stroke="${t.border}" stroke-width="2.2" opacity="0.88"/>
+
+  <!-- Quiet hairline border (no cliché L-brackets) -->
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="none" stroke="${rule}" stroke-width="1.4"/>
 </svg>`;
 }
 
@@ -871,7 +800,7 @@ async function renderFooter(config, gh, t, mode, animated = true) {
 }
 
 function pic(name, alt, width, hasStill = false) {
-  const v = '?v=4';
+  const v = '?v=5';
   const stillSources = hasStill
     ? `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="cards/${name}-dark-still.svg${v}" />\n` +
       `  <source media="(prefers-reduced-motion: reduce)" srcset="cards/${name}-light-still.svg${v}" />\n`
