@@ -28,28 +28,57 @@
   ],
   "quests": [
     {
-      "title": "NEXUS SENTINEL",
-      "desc": "Anomaly detection & system reliability",
-      "done": true
-    },
-    {
-      "title": "Heatmap AI",
+      "title": "Heatmap-AI",
       "desc": "Geospatial ML for urban insights",
+      "lang": "Python",
+      "accent": "#38bdf8",
+      "status": "LIVE",
+      "stars": 0,
       "done": true
     },
     {
-      "title": "Campus Meals",
-      "desc": "Campus food ecosystem with Swiggy MCP",
+      "title": "CivicOS",
+      "desc": "AI city intelligence & infrastructure",
+      "lang": "TypeScript",
+      "accent": "#a78bfa",
+      "status": "ACTIVE",
+      "stars": 0,
       "done": true
     },
     {
-      "title": "DyslexiMate",
-      "desc": "Reading support for children with dyslexia",
+      "title": "nexus-omniverse",
+      "desc": "Multi-system AI & reliability hub",
+      "lang": "TypeScript",
+      "accent": "#f3d58d",
+      "status": "STARRED",
+      "stars": 1,
+      "done": true
+    },
+    {
+      "title": "retina-ai-dashboard",
+      "desc": "Medical AI retinal imaging dashboard",
+      "lang": "Python",
+      "accent": "#fb7185",
+      "status": "SHIPPED",
+      "stars": 0,
+      "done": true
+    },
+    {
+      "title": "Sharanga",
+      "desc": "Systems & TypeScript engineering",
+      "lang": "TypeScript",
+      "accent": "#34d399",
+      "status": "ACTIVE",
+      "stars": 0,
       "done": false
     },
     {
-      "title": "FarmProof",
-      "desc": "Crop insurance for farmers (PMFBY)",
+      "title": "house-plan",
+      "desc": "Interactive floor-plan web studio",
+      "lang": "TypeScript",
+      "accent": "#fbbf24",
+      "status": "BUILDING",
+      "stars": 0,
       "done": false
     }
   ],

@@ -387,77 +387,80 @@ async function renderHero(config, t, mode, animated = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 2A. SEPARATE CARD: CURRENT QUESTS Parchment Scroll (1200 x 308)
+// 2A. SEPARATE CARD: REPO QUEST BOARD (Dark Glass 3x2 Grid for 6 Repos)
 // ---------------------------------------------------------------------------
 async function renderQuests(config, t, mode, animated = true) {
   const W = 1200;
-  const H = 318;
-  const sx = 24;
-  const sy = 64;
-  const sw = W - 48;
-  const sh = H - 84;
-  const questText = config.quests.map((q) => q.title + ' ' + q.desc).join(' ');
+  const H = 368;
+  const padX = 24;
+  const padTop = 76;
+  const gap = 16;
+  const cols = 3;
+  const rows = 2;
+  const tileW = (W - padX * 2 - gap * (cols - 1)) / cols;
+  const tileH = 128;
 
+  const questText = config.quests.map((q) => `${q.title} ${q.desc} ${q.lang || ''} ${q.status || ''} ${q.stars || ''}`).join(' ');
   const fonts = [
-    await fontFaceCss('Cinzel', 900, 'cinzel900', 'CURRENT QUESTS'),
-    await fontFaceCss('JetBrains Mono', 600, 'mono600', '> estate.log --current_mission active quests'),
+    await fontFaceCss('Cinzel', 700, 'cinzel700', 'ACTIVE REPOS'),
+    await fontFaceCss('JetBrains Mono', 600, 'mono600', `> estate.repos --all 6 repositories ★ ${questText}`),
     await fontFaceCss('Inter', 400, 'inter400', questText),
     await fontFaceCss('Inter', 700, 'inter700', questText)
   ].join('\n');
 
-  // Arrange 5 quests neatly across 2 generous columns so typography stays huge (19px)
-  const items = config.quests
+  const tiles = config.quests
     .map((q, i) => {
-      const col = i < 3 ? 0 : 1;
-      const row = i < 3 ? i : i - 3;
-      const ix = col === 0 ? sx + 34 : sx + sw / 2 + 20;
-      const iy = sy + 104 + row * 44;
+      const c = i % cols;
+      const r = Math.floor(i / cols);
+      const tx = padX + c * (tileW + gap);
+      const ty = padTop + r * (tileH + gap);
+      const accent = q.accent || t.gold;
+      const delay = ((i * 0.35) % 3.2).toFixed(2);
+      const statusText = q.stars ? `★ ${q.stars} · ${q.status}` : q.status || (q.done ? 'LIVE' : 'WIP');
+      const badgeW = Math.max(70, statusText.length * 7.8 + 18);
 
-      const box = q.done
-        ? `<rect x="${ix}" y="${iy - 16}" width="22" height="22" rx="5" fill="${t.checkDone}"/>
-           <path d="M${ix + 5} ${iy - 5} L${ix + 9.5} ${iy - 0.5} L${ix + 17} ${iy - 10}" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
-        : `<rect x="${ix}" y="${iy - 16}" width="22" height="22" rx="5" fill="${t.checkOpenBg}" stroke="${t.parchmentBorder}" stroke-width="2.2"/>`;
+      return `<g class="${animated ? 'rv' : ''}" style="--d:${(i * 0.06).toFixed(2)}s">
+        <rect x="${tx}" y="${ty}" width="${tileW}" height="${tileH}" rx="10" fill="${mode === 'dark' ? '#101624' : '#fbf6ea'}" stroke="${t.borderSoft}" stroke-width="1.2"/>
+        <line x1="${tx + 18}" y1="${ty + 0.8}" x2="${tx + tileW - 18}" y2="${ty + 0.8}" stroke="${accent}" stroke-width="2" opacity="0.65"${animated ? ` class="qGlow" style="--d:${delay}s"` : ''}/>
+        <circle cx="${tx + 24}" cy="${ty + 34}" r="6" fill="${accent}"${animated ? ` class="pulse" style="--d:${delay}s"` : ''}/>
+        <text x="${tx + 40}" y="${ty + 40}" font-family="Inter, sans-serif" font-size="19.5" font-weight="700" fill="${t.text}">${esc(q.title)}</text>
+        <text x="${tx + 20}" y="${ty + 72}" font-family="Inter, sans-serif" font-size="15.5" fill="${t.muted}">${esc(q.desc)}</text>
 
-      return `<g>
-        ${box}
-        <text x="${ix + 34}" y="${iy + 2}" font-family="Inter, sans-serif" font-size="18.5" fill="${t.parchmentInk}">
-          <tspan font-weight="700">${esc(q.title)}</tspan>
-          <tspan fill="${t.parchmentMuted}" font-size="17"> — ${esc(q.desc)}</tspan>
-        </text>
+        <!-- Bottom metadata row -->
+        <text x="${tx + 20}" y="${ty + 108}" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="${t.faint}">${esc(q.lang || 'Code')}</text>
+        <rect x="${tx + tileW - 18 - badgeW}" y="${ty + 90}" width="${badgeW}" height="24" rx="12" fill="${mode === 'dark' ? '#162033' : '#efe4cb'}" stroke="${accent}" stroke-width="0.9" stroke-opacity="0.55"/>
+        <text x="${tx + tileW - 18 - badgeW / 2}" y="${ty + 106}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="600" fill="${accent}">${esc(statusText)}</text>
       </g>`;
     })
     .join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Current Quests">
-  <defs>
-    <style>${fonts}${baseMotionCss(animated)}</style>
-    <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${t.parchmentTop}"/>
-      <stop offset="52%" stop-color="${t.parchmentMid}"/>
-      <stop offset="100%" stop-color="${t.parchmentBot}"/>
-    </linearGradient>
-    <filter id="scrollShadow" x="-2%" y="-6%" width="104%" height="118%">
-      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="${mode === 'dark' ? '0.55' : '0.18'}"/>
-    </filter>
-  </defs>
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.6"/>
-  <path d="M1 13 A12 12 0 0 1 13 1 L${W - 13} 1 A12 12 0 0 1 ${W - 1} 13 L${W - 1} 48 L1 48 Z" fill="${t.headerBg}"/>
-  <line x1="1" y1="48" x2="${W - 1}" y2="48" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
-  <text x="24" y="31" font-family="JetBrains Mono, monospace" font-size="19" font-weight="600" fill="${t.gold}">&gt; estate.log --current_mission</text>
-  <text x="${W - 24}" y="31" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="${t.faint}">${config.quests.filter((q) => q.done).length}/${config.quests.length} completed</text>
+  const qAnim = animated
+    ? `.qGlow { animation: qg 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes qg { 0%,100% { opacity: 0.25; } 50% { opacity: 0.98; } }`
+    : '';
 
-  <g filter="url(#scrollShadow)">
-    <rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="10" fill="url(#parchment)" stroke="${t.parchmentBorder}" stroke-width="2.2"/>
-    <rect x="${sx + 7}" y="${sy + 7}" width="${sw - 14}" height="${sh - 14}" rx="6" fill="none" stroke="${t.parchmentBorder}" stroke-width="0.9" opacity="0.38"/>
-    <circle cx="${sx + 48}" cy="${sy + 42}" r="23" fill="${t.wax}" stroke="${t.waxBorder}" stroke-width="2.2"/>
-    <circle cx="${sx + 48}" cy="${sy + 42}" r="18" fill="none" stroke="#f3d58d" stroke-width="1" opacity="0.7" class="${animated ? 'pulse' : ''}"/>
-    <g transform="translate(${sx + 34}, ${sy + 28}) scale(1.16)">
-      <path d="${CUSTOM_ICONS.swords}" fill="#f5e6c0"/>
-    </g>
-    <text x="${sx + 88}" y="${sy + 53}" font-family="Cinzel, Georgia, serif" font-size="33" font-weight="900" letter-spacing="2" fill="${t.parchmentInk}">CURRENT QUESTS</text>
-    <line x1="${sx + 34}" y1="${sy + 74}" x2="${sx + sw - 34}" y2="${sy + 74}" stroke="${t.parchmentBorder}" stroke-width="1.2" opacity="0.32"/>
-    ${items}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="6 Active Repositories">
+  <defs>
+    <style>${fonts}${baseMotionCss(animated)}${qAnim}</style>
+    <radialGradient id="qbAura" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="${t.gold}" stop-opacity="${mode === 'dark' ? '0.11' : '0.09'}"/>
+      <stop offset="100%" stop-color="${t.cardBg}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="${t.cardBg}"/>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="url(#qbAura)"/>
+  <path d="M1 13 A12 12 0 0 1 13 1 L${W - 13} 1 A12 12 0 0 1 ${W - 1} 13 L${W - 1} 54 L1 54 Z" fill="${t.headerBg}"/>
+  <line x1="1" y1="54" x2="${W - 1}" y2="54" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
+
+  <!-- Small crimson wax-seal crest nod in header -->
+  <circle cx="34" cy="27" r="12" fill="${t.wax}" stroke="${t.waxBorder}" stroke-width="1.4"/>
+  <g transform="translate(26, 19) scale(0.66)">
+    <path d="${CUSTOM_ICONS.swords}" fill="#f5e6c0"/>
   </g>
+  <text x="58" y="34" font-family="JetBrains Mono, monospace" font-size="19.5" font-weight="600" fill="${t.gold}">&gt; estate.repos --all</text>
+  <text x="${W - 24}" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="600" fill="${t.faint}">${config.quests.length} repositories</text>
+
+  ${tiles}
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="none" stroke="${t.border}" stroke-width="1.6"/>
 </svg>`;
 }
 
@@ -884,7 +887,7 @@ async function renderFooter(config, gh, t, mode, animated = true) {
 }
 
 function pic(name, alt, width, hasStill = false) {
-  const v = '?v=6';
+  const v = '?v=7';
   const stillSources = hasStill
     ? `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="cards/${name}-dark-still.svg${v}" />\n` +
       `  <source media="(prefers-reduced-motion: reduce)" srcset="cards/${name}-light-still.svg${v}" />\n`
