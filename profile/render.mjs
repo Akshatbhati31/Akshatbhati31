@@ -578,15 +578,18 @@ async function renderTechStack(config, t, mode, animated = true) {
 
   const allText = '> tech_stack tools ' + config.techStack.map((i) => i.name).join(' ');
   const fonts = [
-    await fontFaceCss('JetBrains Mono', 600, 'mono600', '> tech_stack 18 tools'),
+    await fontFaceCss('JetBrains Mono', 600, 'mono600', `> tech_stack ${config.techStack.length} tools`),
     await fontFaceCss('Inter', 600, 'inter600', allText)
   ].join('\n');
 
   const tiles = config.techStack
     .map((item, idx) => {
-      const c = idx % cols;
       const r = Math.floor(idx / cols);
-      const tx = padX + c * (tileW + gap);
+      const c = idx % cols;
+      const itemsInRow = r === rows - 1 ? config.techStack.length - r * cols : cols;
+      const rowWidth = itemsInRow * tileW + (itemsInRow - 1) * gap;
+      const rowStartX = (W - rowWidth) / 2;
+      const tx = rowStartX + c * (tileW + gap);
       const ty = padTop + r * (tileH + gap);
       const icon = getIcon(item.slug);
       const fill = readableIconColor(icon.hex, mode, t.gold);
@@ -887,7 +890,7 @@ async function renderFooter(config, gh, t, mode, animated = true) {
 }
 
 function pic(name, alt, width, hasStill = false) {
-  const v = '?v=7';
+  const v = '?v=8';
   const stillSources = hasStill
     ? `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="cards/${name}-dark-still.svg${v}" />\n` +
       `  <source media="(prefers-reduced-motion: reduce)" srcset="cards/${name}-light-still.svg${v}" />\n`

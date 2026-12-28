@@ -95,11 +95,6 @@
     { "name": "Docker", "slug": "docker" },
     { "name": "Git", "slug": "git" },
     { "name": "Vercel", "slug": "vercel" },
-    { "name": "XGBoost", "slug": "xgboost" },
-    { "name": "scikit-learn", "slug": "scikitlearn" },
-    { "name": "PyTorch", "slug": "pytorch" },
-    { "name": "pandas", "slug": "pandas" },
-    { "name": "NumPy", "slug": "numpy" },
     { "name": "OpenAI", "slug": "openai" }
   ],
   "projects": [
