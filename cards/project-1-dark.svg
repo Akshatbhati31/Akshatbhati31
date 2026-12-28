@@ -26,7 +26,7 @@
   <g clip-path="url(#pClip)">
     <rect x="1" y="1" width="588" height="250" rx="12" fill="url(#projSheen)"/>
     <rect x="1" y="1" width="588" height="250" rx="12" fill="url(#projGlow)"/>
-    <rect x="-120" y="0" width="96" height="252" fill="#38bdf8" opacity="0.14" class="sheen" style="--d:2.0s"/>
+    <rect x="-120" y="0" width="96" height="252" fill="#38bdf8" opacity="0.14" class="sheen" style="--d:0.6s"/>
     <rect x="1" y="24" width="5" height="204" rx="2.5" fill="#38bdf8" opacity="0.92"/>
   </g>
   <rect x="1" y="1" width="588" height="250" rx="12" fill="none" stroke="#d4a853" stroke-width="1.6"/>

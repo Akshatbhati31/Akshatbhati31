@@ -95,7 +95,9 @@
     { "name": "Docker", "slug": "docker" },
     { "name": "Git", "slug": "git" },
     { "name": "Vercel", "slug": "vercel" },
-    { "name": "OpenAI", "slug": "openai" }
+    { "name": "OpenAI", "slug": "openai" },
+    { "name": "Gemini", "slug": "googlegemini" },
+    { "name": "Antigravity", "slug": "antigravity" }
   ],
   "projects": [
     {
