@@ -121,12 +121,28 @@ function wrapLines(text, maxChars, maxLines = 3) {
   return lines;
 }
 
+// Shared motion helpers — inspired by inbesat's lively SVG choreography
+// (every animated SVG also ships with a -still.svg for prefers-reduced-motion)
+function baseRevealCss(animated) {
+  if (!animated) return '';
+  return `
+    .rv { animation: rv .85s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+    @keyframes rv { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .blink { animation: bl 1.1s steps(2, start) infinite; }
+    @keyframes bl { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+    .pulse { animation: pl 2.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes pl { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+    .sheen { animation: sh 6.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes sh { 0%,100% { opacity: 0; transform: translateX(-180px); } 45%,65% { opacity: 0.28; } 100% { opacity: 0; transform: translateX(1280px); } }
+  `;
+}
+
 // ---------------------------------------------------------------------------
 // 1. HERO BANNER (Panoramic Fantasy Citadel + Engineering Physics Motif)
 // ---------------------------------------------------------------------------
 async function renderHero(config, t, mode, animated = true) {
   const W = 1200;
-  const H = 300;
+  const H = 310;
   const titleText = config.name.toUpperCase();
   const subText = config.tagline;
   const badgeText = `ESTATE OF @${config.username.toUpperCase()}  ·  BUILD · SHIP · SCALE`;
@@ -138,20 +154,32 @@ async function renderHero(config, t, mode, animated = true) {
 
   // Deterministic starfield
   let stars = '';
-  for (let i = 0; i < 68; i++) {
+  for (let i = 0; i < 82; i++) {
     const sx = ((i * 197 + 41) % (W - 40)) + 20;
-    const sy = ((i * 89 + 17) % 185) + 14;
-    const sr = i % 7 === 0 ? 1.9 : i % 3 === 0 ? 1.25 : 0.85;
+    const sy = ((i * 89 + 17) % 195) + 14;
+    const sr = i % 7 === 0 ? 2.1 : i % 3 === 0 ? 1.35 : 0.85;
     const op = (0.28 + ((i * 13) % 60) / 100).toFixed(2);
-    const delay = ((i * 0.37) % 4).toFixed(2);
-    const cls = animated && i % 4 === 0 ? ` class="twinkle" style="--d:${delay}s"` : '';
+    const delay = ((i * 0.31) % 4).toFixed(2);
+    const cls = animated && i % 3 === 0 ? ` class="twinkle" style="--d:${delay}s"` : '';
     stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${mode === 'dark' ? '#f8e6b4' : '#b38632'}" opacity="${op}"${cls}/>`;
+  }
+
+  // Rising golden embers / fireflies across the valley
+  let embers = '';
+  for (let i = 0; i < 20; i++) {
+    const ex = 60 + ((i * 59) % (W - 120));
+    const ey = 215 + ((i * 23) % 72);
+    const er = (1.4 + (i % 3) * 0.7).toFixed(1);
+    const dur = (4.5 + (i % 4) * 1.3).toFixed(1);
+    const delay = ((i * 0.42) % 4.5).toFixed(2);
+    const cls = animated ? ` class="ember" style="animation-duration:${dur}s;animation-delay:${delay}s"` : '';
+    embers += `<circle cx="${ex}" cy="${ey}" r="${er}" fill="#f3d58d" opacity="0.65"${cls}/>`;
   }
 
   // Citadel glowing lantern windows
   const windows = [
-    [138, 178], [138, 198], [160, 168], [160, 190], [182, 184], [218, 198],
-    [982, 192], [1006, 172], [1006, 194], [1034, 162], [1034, 186], [1058, 180], [1082, 198]
+    [138, 182], [138, 202], [160, 172], [160, 194], [182, 188], [218, 202],
+    [982, 196], [1006, 176], [1006, 198], [1034, 166], [1034, 190], [1058, 184], [1082, 202]
   ]
     .map(([wx, wy], i) => {
       const cls = animated ? ` class="lantern" style="--d:${(i * 0.45).toFixed(2)}s"` : '';
@@ -161,14 +189,19 @@ async function renderHero(config, t, mode, animated = true) {
 
   const animCss = animated
     ? `
-    .twinkle { animation: tw 3.4s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes tw { 0%,100% { opacity: 0.2; } 50% { opacity: 0.95; } }
-    .lantern { animation: ln 4.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes ln { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
-    .orbit { transform-origin: 600px 150px; animation: orb 42s linear infinite; }
+    ${baseRevealCss(true)}
+    .twinkle { animation: tw 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes tw { 0%,100% { opacity: 0.16; } 50% { opacity: 1; } }
+    .lantern { animation: ln 4.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes ln { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .ember { animation: em 5s ease-in-out infinite; }
+    @keyframes em { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 0.85; } 75% { opacity: 0.4; } 100% { opacity: 0; transform: translateY(-78px); } }
+    .orbit { transform-origin: 600px 152px; animation: orb 28s linear infinite; }
+    .orbit-rev { transform-origin: 600px 152px; animation: orbR 44s linear infinite; }
     @keyframes orb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .reveal { animation: rv 0.9s cubic-bezier(.2,.7,.2,1) both; }
-    @keyframes rv { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes orbR { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .sweep { animation: sw 5.8s ease-in-out infinite; }
+    @keyframes sw { 0% { transform: translateX(-340px) skewX(-18deg); opacity: 0; } 22% { opacity: 0.22; } 50% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } 100% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } }
   `
     : '';
 
@@ -221,13 +254,18 @@ async function renderHero(config, t, mode, animated = true) {
     ${stars}
 
     <!-- Subtle astronomical / physics orbital geometry -->
-    <g opacity="${mode === 'dark' ? '0.22' : '0.28'}" stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" fill="none">
-      <ellipse cx="600" cy="150" rx="280" ry="96" stroke-width="1" stroke-dasharray="4 7" transform="rotate(-8 600 150)"/>
-      <ellipse cx="600" cy="150" rx="220" ry="74" stroke-width="0.9" transform="rotate(10 600 150)"/>
-      <circle cx="600" cy="150" r="118" stroke-width="0.8" stroke-dasharray="2 6"/>
+    <g opacity="${mode === 'dark' ? '0.28' : '0.32'}" stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" fill="none">
+      <ellipse cx="600" cy="152" rx="310" ry="102" stroke-width="1" stroke-dasharray="5 8" transform="rotate(-8 600 152)"/>
+      <ellipse cx="600" cy="152" rx="236" ry="78" stroke-width="1" transform="rotate(11 600 152)"/>
+      <circle cx="600" cy="152" r="126" stroke-width="0.9" stroke-dasharray="2 6"/>
       <g class="${animated ? 'orbit' : ''}">
-        <circle cx="600" cy="32" r="3" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
-        <circle cx="600" cy="268" r="2.2" fill="${mode === 'dark' ? '#e5be67' : '#b38632'}"/>
+        <circle cx="600" cy="26" r="3.6" fill="${mode === 'dark' ? '#fff1c2' : '#9a6b19'}"/>
+        <circle cx="600" cy="278" r="2.6" fill="${mode === 'dark' ? '#e5be67' : '#b38632'}"/>
+        <circle cx="474" cy="152" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      </g>
+      <g class="${animated ? 'orbit-rev' : ''}">
+        <circle cx="726" cy="152" r="2.8" fill="${mode === 'dark' ? '#38bdf8' : '#b38632'}" opacity="0.85"/>
+        <circle cx="600" cy="52" r="1.8" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
       </g>
     </g>
 
@@ -269,15 +307,19 @@ async function renderHero(config, t, mode, animated = true) {
       <rect x="1080" y="190" width="34" height="84"/>
     </g>
 
-    <!-- Lantern Windows -->
+    <!-- Lantern Windows & Rising Golden Embers -->
     ${windows}
+    ${embers}
 
     <!-- Foreground hill & atmospheric mist -->
-    <path d="M0 264 Q180 232 390 258 Q610 282 820 254 Q1020 230 1200 258 L1200 300 L0 300 Z" fill="${mtnNear}"/>
-    <rect x="0" y="180" width="${W}" height="120" fill="url(#mist)"/>
+    <path d="M0 272 Q180 238 390 264 Q610 288 820 260 Q1020 236 1200 264 L1200 310 L0 310 Z" fill="${mtnNear}"/>
+    <rect x="0" y="185" width="${W}" height="125" fill="url(#mist)"/>
+
+    <!-- Diagonal gold sheen sweep -->
+    ${animated ? `<rect x="0" y="0" width="110" height="${H}" fill="${mode === 'dark' ? '#f3d58d' : '#ffffff'}" class="sweep" pointer-events="none"/>` : ''}
 
     <!-- Corner ornamental gold brackets -->
-    <g stroke="${t.border}" stroke-width="1.5" fill="none" opacity="0.72">
+    <g stroke="${t.border}" stroke-width="1.6" fill="none" opacity="0.78">
       <path d="M18 42 L18 18 L42 18"/>
       <path d="M${W - 42} 18 L${W - 18} 18 L${W - 18} 42"/>
       <path d="M18 ${H - 42} L18 ${H - 18} L42 ${H - 18}"/>
@@ -285,11 +327,11 @@ async function renderHero(config, t, mode, animated = true) {
     </g>
 
     <!-- Center Typography -->
-    <g class="${animated ? 'reveal' : ''}" text-anchor="middle">
-      <text x="600" y="88" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" letter-spacing="3.2" fill="${mode === 'dark' ? '#e5be67' : '#8a5d12'}" opacity="0.92">${esc(badgeText)}</text>
-      <text x="600" y="168" font-family="Cinzel, Georgia, serif" font-size="82" font-weight="900" letter-spacing="12" fill="url(#goldTitle)" filter="url(#goldShadow)">${esc(titleText)}</text>
-      <rect x="370" y="188" width="460" height="1.5" fill="url(#goldRule)"/>
-      <text x="600" y="218" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" letter-spacing="1.4" fill="${mode === 'dark' ? '#e2e8f0' : '#3a2b18'}" opacity="0.95">${esc(subText)}</text>
+    <g class="${animated ? 'rv' : ''}" text-anchor="middle">
+      <text x="600" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" letter-spacing="3.2" fill="${mode === 'dark' ? '#e5be67' : '#8a5d12'}" opacity="0.94">${esc(badgeText)}</text>
+      <text x="600" y="174" font-family="Cinzel, Georgia, serif" font-size="84" font-weight="900" letter-spacing="12" fill="url(#goldTitle)" filter="url(#goldShadow)">${esc(titleText)}</text>
+      <rect x="370" y="194" width="460" height="1.5" fill="url(#goldRule)"/>
+      <text x="600" y="224" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" letter-spacing="1.4" fill="${mode === 'dark' ? '#e2e8f0' : '#3a2b18'}" opacity="0.96">${esc(subText)}</text>
     </g>
   </g>
 
@@ -301,9 +343,9 @@ async function renderHero(config, t, mode, animated = true) {
 // ---------------------------------------------------------------------------
 // 2. TOP ROW BENTO: about_me.exe | estate.log --current_mission | stats.sh
 // ---------------------------------------------------------------------------
-async function renderTopRow(config, gh, t, mode) {
+async function renderTopRow(config, gh, t, mode, animated = true) {
   const W = 1200;
-  const H = 310;
+  const H = 316;
   const gap = 18;
   const w1 = 318; // about_me.exe
   const w2 = 528; // current quests parchment scroll
@@ -408,17 +450,17 @@ async function renderTopRow(config, gh, t, mode) {
     })
     .join('\n');
 
-  const cardShell = (x, w, title) => `
+  const cardShell = (x, w, title, cursor = false) => `
     <g>
       <rect x="${x + 1}" y="1" width="${w - 2}" height="${H - 2}" rx="10" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.6"/>
       <path d="M${x + 1} 11 A10 10 0 0 1 ${x + 11} 1 L${x + w - 11} 1 A10 10 0 0 1 ${x + w - 1} 11 L${x + w - 1} 42 L${x + 1} 42 Z" fill="${t.headerBg}"/>
       <line x1="${x + 1}" y1="42" x2="${x + w - 1}" y2="42" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
-      <text x="${x + 18}" y="27" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="${t.gold}">${esc(title)}</text>
+      <text x="${x + 18}" y="27" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" fill="${t.gold}">${esc(title)}${cursor && animated ? '<tspan class="blink" fill="#f3d58d"> _</tspan>' : ''}</text>
     </g>`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Profile overview, current quests, and GitHub stats">
   <defs>
-    <style>${fonts}</style>
+    <style>${fonts}${baseRevealCss(animated)}</style>
     <linearGradient id="parchment" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${t.parchmentTop}"/>
       <stop offset="52%" stop-color="${t.parchmentMid}"/>
@@ -429,26 +471,32 @@ async function renderTopRow(config, gh, t, mode) {
     </filter>
   </defs>
 
-  ${cardShell(x1, w1, '> about_me.exe')}
-  ${aboutSvg}
-
-  ${cardShell(x2, w2, '> estate.log --current_mission')}
-  <g filter="url(#scrollShadow)">
-    <rect x="${scrollX}" y="${scrollY}" width="${scrollW}" height="${scrollH}" rx="8" fill="url(#parchment)" stroke="${t.parchmentBorder}" stroke-width="2"/>
-    <rect x="${scrollX + 6}" y="${scrollY + 6}" width="${scrollW - 12}" height="${scrollH - 12}" rx="5" fill="none" stroke="${t.parchmentBorder}" stroke-width="0.7" opacity="0.4"/>
-    <!-- Wax Seal -->
-    <circle cx="${scrollX + 38}" cy="${scrollY + 34}" r="18" fill="${t.wax}" stroke="${t.waxBorder}" stroke-width="2"/>
-    <circle cx="${scrollX + 38}" cy="${scrollY + 34}" r="14" fill="none" stroke="#f3d58d" stroke-width="0.8" opacity="0.55"/>
-    <g transform="translate(${scrollX + 27}, ${scrollY + 23}) scale(0.92)">
-      <path d="${CUSTOM_ICONS.swords}" fill="#f5e6c0"/>
-    </g>
-    <text x="${scrollX + 68}" y="${scrollY + 42}" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="900" letter-spacing="1.6" fill="${t.parchmentInk}">CURRENT QUESTS</text>
-    <line x1="${scrollX + 20}" y1="${scrollY + 60}" x2="${scrollX + scrollW - 20}" y2="${scrollY + 60}" stroke="${t.parchmentBorder}" stroke-width="1" opacity="0.35"/>
-    ${questsSvg}
+  <g class="${animated ? 'rv' : ''}" style="--d:.05s">
+    ${cardShell(x1, w1, '> about_me.exe', true)}
+    ${aboutSvg}
   </g>
 
-  ${cardShell(x3, w3, '> stats.sh')}
-  ${statsSvg}
+  <g class="${animated ? 'rv' : ''}" style="--d:.15s">
+    ${cardShell(x2, w2, '> estate.log --current_mission')}
+    <g filter="url(#scrollShadow)">
+      <rect x="${scrollX}" y="${scrollY}" width="${scrollW}" height="${scrollH}" rx="8" fill="url(#parchment)" stroke="${t.parchmentBorder}" stroke-width="2"/>
+      <rect x="${scrollX + 6}" y="${scrollY + 6}" width="${scrollW - 12}" height="${scrollH - 12}" rx="5" fill="none" stroke="${t.parchmentBorder}" stroke-width="0.7" opacity="0.4"/>
+      <!-- Wax Seal -->
+      <circle cx="${scrollX + 38}" cy="${scrollY + 34}" r="18" fill="${t.wax}" stroke="${t.waxBorder}" stroke-width="2"/>
+      <circle cx="${scrollX + 38}" cy="${scrollY + 34}" r="14" fill="none" stroke="#f3d58d" stroke-width="0.8" opacity="0.65" class="${animated ? 'pulse' : ''}"/>
+      <g transform="translate(${scrollX + 27}, ${scrollY + 23}) scale(0.92)">
+        <path d="${CUSTOM_ICONS.swords}" fill="#f5e6c0"/>
+      </g>
+      <text x="${scrollX + 68}" y="${scrollY + 42}" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="900" letter-spacing="1.6" fill="${t.parchmentInk}">CURRENT QUESTS</text>
+      <line x1="${scrollX + 20}" y1="${scrollY + 60}" x2="${scrollX + scrollW - 20}" y2="${scrollY + 60}" stroke="${t.parchmentBorder}" stroke-width="1" opacity="0.35"/>
+      ${questsSvg}
+    </g>
+  </g>
+
+  <g class="${animated ? 'rv' : ''}" style="--d:.25s">
+    ${cardShell(x3, w3, '> stats.sh')}
+    ${statsSvg}
+  </g>
 </svg>`;
 }
 
@@ -517,10 +565,10 @@ async function renderProjectsHeading(t) {
 </svg>`;
 }
 
-async function renderProjectCard(project, t, mode) {
+async function renderProjectCard(project, t, mode, animated = true) {
   const W = 590;
-  const H = 166;
-  const descLines = wrapLines(project.description, 56, 2);
+  const H = 178;
+  const descLines = wrapLines(project.description, 62, 2);
   const allText = `${project.name} ${project.statusLabel} ${project.description} ${project.tags.join(' ')}`;
 
   const fonts = [
@@ -533,43 +581,61 @@ async function renderProjectCard(project, t, mode) {
   const descSvg = descLines
     .map(
       (line, i) =>
-        `<text x="22" y="${84 + i * 21}" font-family="Inter, sans-serif" font-size="13.5" fill="${t.muted}">${esc(line)}</text>`
+        `<text x="24" y="${84 + i * 21}" font-family="Inter, sans-serif" font-size="13.2" fill="${t.muted}">${esc(line)}</text>`
     )
     .join('\n');
 
-  let tx = 22;
+  let tx = 24;
   const tagsSvg = project.tags
     .map((tag) => {
       const tw = Math.max(48, tag.length * 7.8 + 20);
       const pill = `<g>
-        <rect x="${tx}" y="124" width="${tw}" height="24" rx="5" fill="${t.tagBg}" stroke="${t.tagBorder}" stroke-width="1"/>
-        <text x="${tx + tw / 2}" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${t.tagText}">${esc(tag)}</text>
+        <rect x="${tx}" y="132" width="${tw}" height="24" rx="5" fill="${t.tagBg}" stroke="${t.tagBorder}" stroke-width="1"/>
+        <text x="${tx + tw / 2}" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${t.tagText}">${esc(tag)}</text>
       </g>`;
       tx += tw + 8;
       return pill;
     })
     .join('\n');
 
-  const statusW = Math.max(76, project.statusLabel.length * 6.8 + 20);
+  const statusW = Math.max(82, project.statusLabel.length * 6.8 + 28);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(project.name)} — ${esc(project.description)}">
-  <defs><style>${fonts}</style></defs>
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.5"/>
-  <!-- Left accent bar -->
-  <rect x="1" y="20" width="4" height="${H - 40}" rx="2" fill="${project.accent}" opacity="0.88"/>
+  <defs>
+    <style>${fonts}${baseRevealCss(animated)}</style>
+    <radialGradient id="projGlow" cx="92%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="${project.accent}" stop-opacity="${mode === 'dark' ? '0.18' : '0.14'}"/>
+      <stop offset="55%" stop-color="${t.gold}" stop-opacity="${mode === 'dark' ? '0.06' : '0.05'}"/>
+      <stop offset="100%" stop-color="${t.cardBg}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="projSheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${t.cardBg}"/>
+      <stop offset="100%" stop-color="${mode === 'dark' ? '#131b29' : '#f7efe0'}"/>
+    </linearGradient>
+    <clipPath id="pClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#pClip)">
+    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="url(#projSheen)"/>
+    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="url(#projGlow)"/>
+    ${animated ? `<rect x="-120" y="0" width="90" height="${H}" fill="${project.accent}" opacity="0.12" class="sheen" style="--d:${(Math.random() * 2).toFixed(1)}s"/>` : ''}
+    <!-- Left accent bar -->
+    <rect x="1" y="20" width="4" height="${H - 40}" rx="2" fill="${project.accent}" opacity="0.92"/>
+  </g>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="none" stroke="${t.border}" stroke-width="1.5"/>
 
   <!-- Icon badge -->
-  <rect x="22" y="20" width="32" height="32" rx="7" fill="${t.headerBg}" stroke="${t.borderSoft}" stroke-width="1"/>
-  <g transform="translate(28, 26) scale(${20 / 24})">
+  <rect x="24" y="20" width="32" height="32" rx="7" fill="${t.headerBg}" stroke="${t.borderSoft}" stroke-width="1"/>
+  <g transform="translate(30, 26) scale(${20 / 24})">
     <path d="${icon.path}" fill="${project.accent}"/>
   </g>
 
   <!-- Title -->
-  <text x="64" y="42" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="${t.text}">${esc(project.name)}</text>
+  <text x="66" y="42" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="${t.text}">${esc(project.name)}</text>
 
-  <!-- Status pill & arrow -->
+  <!-- Status pill with live pulsing dot & arrow -->
   <rect x="${W - 44 - statusW}" y="24" width="${statusW}" height="22" rx="11" fill="${t.headerBg}" stroke="${t.borderSoft}" stroke-width="1"/>
-  <text x="${W - 44 - statusW / 2}" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${t.gold}">${esc(project.statusLabel)}</text>
+  <circle cx="${W - 44 - statusW + 11}" cy="35" r="3" fill="${project.accent}" class="${animated ? 'pulse' : ''}"/>
+  <text x="${W - 44 - statusW / 2 + 5}" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600" fill="${t.gold}">${esc(project.statusLabel)}</text>
   <text x="${W - 22}" y="42" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" fill="${t.gold}">↗</text>
 
   ${descSvg}
@@ -580,9 +646,9 @@ async function renderProjectCard(project, t, mode) {
 // ---------------------------------------------------------------------------
 // 5. GITHUB ACTIVITY HEATMAP (Real fetched 52-week contribution calendar)
 // ---------------------------------------------------------------------------
-async function renderActivity(gh, t, mode) {
+async function renderActivity(gh, t, mode, animated = true) {
   const W = 1200;
-  const H = 224;
+  const H = 262;
   const summary = `${gh.totalContributions.toLocaleString('en-US')} contributions in the last year  ·  Streak: ${gh.currentStreak}d`;
   const fonts = [
     await fontFaceCss('JetBrains Mono', 600, 'mono600', '> github_activity' + summary),
@@ -600,11 +666,12 @@ async function renderActivity(gh, t, mode) {
   const cellGap = 4.6;
   const step = cellSize + cellGap;
   const gridWidth = cols * step - cellGap;
-  const startX = Math.max(58, (W - gridWidth) / 2 + 12);
-  const startY = 76;
+  const startX = Math.max(58, (W - gridWidth) / 2 + 14);
+  const startY = 80;
 
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   let lastMonth = -1;
+  let lastMonthX = -999;
   let monthLabels = '';
   let cells = '';
 
@@ -614,8 +681,11 @@ async function renderActivity(gh, t, mode) {
       const m = new Date(firstInCol.date + 'T00:00:00Z').getUTCMonth();
       if (m !== lastMonth) {
         lastMonth = m;
-        if (c < cols - 1) {
-          monthLabels += `<text x="${startX + c * step}" y="${startY - 10}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">${MONTHS[m]}</text>`;
+        const mx = startX + c * step;
+        // Prevent crowded month labels at the far left edge (e.g. "Dec Jan")
+        if (mx - lastMonthX >= 42 && c < cols - 1) {
+          monthLabels += `<text x="${mx}" y="${startY - 12}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">${MONTHS[m]}</text>`;
+          lastMonthX = mx;
         }
       }
     }
@@ -626,7 +696,8 @@ async function renderActivity(gh, t, mode) {
       const cx = startX + c * step;
       const cy = startY + r * step;
       const tip = `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`;
-      cells += `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${fill}"><title>${esc(tip)}</title></rect>`;
+      const cls = animated && d.level > 0 ? ` class="lit" style="--d:${((c * 0.045) % 2.4).toFixed(2)}s"` : '';
+      cells += `<rect x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${fill}"${cls}><title>${esc(tip)}</title></rect>`;
     }
   }
 
@@ -637,19 +708,23 @@ async function renderActivity(gh, t, mode) {
   ]
     .map(
       (dl) =>
-        `<text x="${startX - 10}" y="${startY + dl.row * step + 11.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">${dl.label}</text>`
+        `<text x="${startX - 12}" y="${startY + dl.row * step + 11.5}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">${dl.label}</text>`
     )
     .join('');
 
-  // Legend bottom-right
+  // Legend bottom-right with generous breathing room below row 7 (startY + 7*step ≈ 218)
   const legendX = W - 165;
-  const legendY = H - 24;
+  const legendY = H - 26;
   const legend = `<text x="${legendX - 8}" y="${legendY + 10}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">Less</text>
     ${t.squares.map((col, i) => `<rect x="${legendX + i * 16}" y="${legendY}" width="12" height="12" rx="2.5" fill="${col}"/>`).join('')}
     <text x="${legendX + 5 * 16 + 6}" y="${legendY + 10}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">More</text>`;
 
+  const litCss = animated
+    ? `.lit { animation: lit 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes lit { 0%,100% { opacity: 0.72; } 50% { opacity: 1; } }`
+    : '';
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="GitHub contribution heatmap — ${esc(summary)}">
-  <defs><style>${fonts}</style></defs>
+  <defs><style>${fonts}${litCss}</style></defs>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.6"/>
   <path d="M1 11 A10 10 0 0 1 11 1 L${W - 11} 1 A10 10 0 0 1 ${W - 1} 11 L${W - 1} 42 L1 42 Z" fill="${t.headerBg}"/>
   <line x1="1" y1="42" x2="${W - 1}" y2="42" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
@@ -658,6 +733,8 @@ async function renderActivity(gh, t, mode) {
   ${monthLabels}
   ${dayLabels}
   ${cells}
+  <line x1="20" y1="${H - 40}" x2="${W - 20}" y2="${H - 40}" stroke="${t.divider}" stroke-width="1" opacity="0.65"/>
+  <text x="22" y="${H - 16}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">Live from github.com/users/${esc(gh.username)}/contributions</text>
   ${legend}
 </svg>`;
 }
@@ -708,7 +785,7 @@ async function renderFooter(config, gh, t, mode, animated = true) {
 }
 
 function pic(name, alt, width, hasStill = false) {
-  const v = '?v=1';
+  const v = '?v=2';
   const stillSources = hasStill
     ? `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="cards/${name}-dark-still.svg${v}" />\n` +
       `  <source media="(prefers-reduced-motion: reduce)" srcset="cards/${name}-light-still.svg${v}" />\n`
