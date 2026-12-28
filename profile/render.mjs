@@ -138,11 +138,11 @@ function baseRevealCss(animated) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. HERO BANNER (Panoramic Fantasy Citadel + Engineering Physics Motif)
+// 1. HERO BANNER (Panoramic Fantasy Citadel + Celestial Astrolabe + Motion)
 // ---------------------------------------------------------------------------
 async function renderHero(config, t, mode, animated = true) {
   const W = 1200;
-  const H = 310;
+  const H = 330;
   const titleText = config.name.toUpperCase();
   const subText = config.tagline;
   const badgeText = `ESTATE OF @${config.username.toUpperCase()}  ·  BUILD · SHIP · SCALE`;
@@ -152,37 +152,81 @@ async function renderHero(config, t, mode, animated = true) {
     await fontFaceCss('JetBrains Mono', 600, 'mono600', badgeText + subText)
   ].join('\n');
 
-  // Deterministic starfield
+  // Deterministic starfield with subtle cross-sparkles on brightest stars
   let stars = '';
-  for (let i = 0; i < 82; i++) {
+  for (let i = 0; i < 92; i++) {
     const sx = ((i * 197 + 41) % (W - 40)) + 20;
-    const sy = ((i * 89 + 17) % 195) + 14;
-    const sr = i % 7 === 0 ? 2.1 : i % 3 === 0 ? 1.35 : 0.85;
-    const op = (0.28 + ((i * 13) % 60) / 100).toFixed(2);
-    const delay = ((i * 0.31) % 4).toFixed(2);
+    const sy = ((i * 89 + 17) % 210) + 12;
+    const sr = i % 9 === 0 ? 2.2 : i % 3 === 0 ? 1.3 : 0.8;
+    const op = (0.24 + ((i * 13) % 62) / 100).toFixed(2);
+    const delay = ((i * 0.29) % 4.2).toFixed(2);
     const cls = animated && i % 3 === 0 ? ` class="twinkle" style="--d:${delay}s"` : '';
-    stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${mode === 'dark' ? '#f8e6b4' : '#b38632'}" opacity="${op}"${cls}/>`;
+    const fill = mode === 'dark' ? '#f8e6b4' : '#b38632';
+    stars += `<circle cx="${sx}" cy="${sy}" r="${sr}" fill="${fill}" opacity="${op}"${cls}/>`;
+    if (i % 15 === 0) {
+      stars += `<path d="M${sx - 6} ${sy} L${sx + 6} ${sy} M${sx} ${sy - 6} L${sx} ${sy + 6}" stroke="${fill}" stroke-width="0.6" opacity="0.45"${cls}/>`;
+    }
+  }
+
+  // Subtle constellation lines (left & right sky)
+  const constellations = `
+    <g stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" stroke-width="0.6" fill="none" opacity="${mode === 'dark' ? '0.2' : '0.24'}"${animated ? ' class="constel"' : ''}>
+      <polyline points="118,62 168,44 218,74 268,52 312,86"/>
+      <polyline points="920,58 972,82 1030,48 1084,76 1126,46"/>
+      <circle cx="118" cy="62" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="168" cy="44" r="1.8" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="218" cy="74" r="2.2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="268" cy="52" r="1.7" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="312" cy="86" r="1.9" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="920" cy="58" r="1.8" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="972" cy="82" r="2.2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="1030" cy="48" r="1.9" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="1084" cy="76" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+      <circle cx="1126" cy="46" r="1.6" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+    </g>
+  `;
+
+  // Astrolabe degree tick marks around central circle
+  let ticks = '';
+  for (let a = 0; a < 360; a += 15) {
+    const rad = (a * Math.PI) / 180;
+    const r1 = a % 45 === 0 ? 128 : 134;
+    const r2 = 140;
+    const x1 = (600 + r1 * Math.cos(rad)).toFixed(1);
+    const y1 = (162 + r1 * Math.sin(rad)).toFixed(1);
+    const x2 = (600 + r2 * Math.cos(rad)).toFixed(1);
+    const y2 = (162 + r2 * Math.sin(rad)).toFixed(1);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}" stroke-width="${a % 45 === 0 ? '1.3' : '0.7'}"/>`;
   }
 
   // Rising golden embers / fireflies across the valley
   let embers = '';
-  for (let i = 0; i < 20; i++) {
-    const ex = 60 + ((i * 59) % (W - 120));
-    const ey = 215 + ((i * 23) % 72);
-    const er = (1.4 + (i % 3) * 0.7).toFixed(1);
-    const dur = (4.5 + (i % 4) * 1.3).toFixed(1);
-    const delay = ((i * 0.42) % 4.5).toFixed(2);
+  for (let i = 0; i < 24; i++) {
+    const ex = 48 + ((i * 51) % (W - 96));
+    const ey = 230 + ((i * 23) % 78);
+    const er = (1.3 + (i % 3) * 0.75).toFixed(1);
+    const dur = (4.2 + (i % 5) * 1.1).toFixed(1);
+    const delay = ((i * 0.37) % 4.5).toFixed(2);
     const cls = animated ? ` class="ember" style="animation-duration:${dur}s;animation-delay:${delay}s"` : '';
     embers += `<circle cx="${ex}" cy="${ey}" r="${er}" fill="#f3d58d" opacity="0.65"${cls}/>`;
   }
 
+  // Shooting stars
+  const shootingStars = animated
+    ? `
+    <g stroke-linecap="round">
+      <line x1="180" y1="30" x2="290" y2="62" stroke="url(#meteor)" stroke-width="1.8" class="meteor m1"/>
+      <line x1="760" y1="18" x2="880" y2="54" stroke="url(#meteor)" stroke-width="1.5" class="meteor m2"/>
+    </g>`
+    : '';
+
   // Citadel glowing lantern windows
   const windows = [
-    [138, 182], [138, 202], [160, 172], [160, 194], [182, 188], [218, 202],
-    [982, 196], [1006, 176], [1006, 198], [1034, 166], [1034, 190], [1058, 184], [1082, 202]
+    [138, 198], [138, 218], [160, 188], [160, 210], [182, 204], [218, 218],
+    [982, 212], [1006, 192], [1006, 214], [1034, 182], [1034, 206], [1058, 200], [1082, 218]
   ]
     .map(([wx, wy], i) => {
-      const cls = animated ? ` class="lantern" style="--d:${(i * 0.45).toFixed(2)}s"` : '';
+      const cls = animated ? ` class="lantern" style="--d:${(i * 0.41).toFixed(2)}s"` : '';
       return `<rect x="${wx}" y="${wy}" width="4.5" height="7" rx="1.2" fill="#f3d58d" opacity="0.9"${cls}/>`;
     })
     .join('');
@@ -190,18 +234,26 @@ async function renderHero(config, t, mode, animated = true) {
   const animCss = animated
     ? `
     ${baseRevealCss(true)}
-    .twinkle { animation: tw 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes tw { 0%,100% { opacity: 0.16; } 50% { opacity: 1; } }
-    .lantern { animation: ln 4.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
-    @keyframes ln { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+    .twinkle { animation: tw 3.1s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes tw { 0%,100% { opacity: 0.14; } 50% { opacity: 1; } }
+    .constel { animation: co 6.5s ease-in-out infinite; }
+    @keyframes co { 0%,100% { opacity: 0.12; } 50% { opacity: 0.36; } }
+    .lantern { animation: ln 3.9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+    @keyframes ln { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
     .ember { animation: em 5s ease-in-out infinite; }
-    @keyframes em { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 0.85; } 75% { opacity: 0.4; } 100% { opacity: 0; transform: translateY(-78px); } }
-    .orbit { transform-origin: 600px 152px; animation: orb 28s linear infinite; }
-    .orbit-rev { transform-origin: 600px 152px; animation: orbR 44s linear infinite; }
+    @keyframes em { 0% { opacity: 0; transform: translate(0,0); } 28% { opacity: 0.9; } 70% { opacity: 0.45; } 100% { opacity: 0; transform: translate(12px,-92px); } }
+    .orbit { transform-origin: 600px 162px; animation: orb 26s linear infinite; }
+    .orbit-rev { transform-origin: 600px 162px; animation: orbR 40s linear infinite; }
     @keyframes orb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes orbR { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    .sweep { animation: sw 5.8s ease-in-out infinite; }
-    @keyframes sw { 0% { transform: translateX(-340px) skewX(-18deg); opacity: 0; } 22% { opacity: 0.22; } 50% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } 100% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } }
+    .sweep { animation: sw 6.2s ease-in-out infinite; }
+    @keyframes sw { 0% { transform: translateX(-360px) skewX(-18deg); opacity: 0; } 20% { opacity: 0.18; } 46% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } 100% { transform: translateX(1320px) skewX(-18deg); opacity: 0; } }
+    .meteor { opacity: 0; }
+    .m1 { animation: mt 7.5s ease-in infinite 1.2s; }
+    .m2 { animation: mt 9.2s ease-in infinite 4.4s; }
+    @keyframes mt { 0% { opacity: 0; transform: translate(-120px,-35px); } 6% { opacity: 0.95; } 18% { opacity: 0; transform: translate(180px,54px); } 100% { opacity: 0; transform: translate(180px,54px); } }
+    .mist-drift { animation: md 16s ease-in-out infinite; }
+    @keyframes md { 0%,100% { transform: translateX(-18px); } 50% { transform: translateX(18px); } }
   `
     : '';
 
@@ -238,7 +290,11 @@ async function renderHero(config, t, mode, animated = true) {
     </linearGradient>
     <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${mode === 'dark' ? '#1e293b' : '#fff8ea'}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="${mode === 'dark' ? '#090d14' : '#e8d7b2'}" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="${mode === 'dark' ? '#090d14' : '#e8d7b2'}" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="meteor" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f3d58d" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fff8de" stop-opacity="0.95"/>
     </linearGradient>
     <filter id="goldShadow" x="-10%" y="-20%" width="120%" height="150%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="${mode === 'dark' ? '#000000' : '#b38632'}" flood-opacity="${mode === 'dark' ? '0.85' : '0.28'}"/>
@@ -252,20 +308,25 @@ async function renderHero(config, t, mode, animated = true) {
     <!-- Sky -->
     <rect width="${W}" height="${H}" fill="url(#sky)"/>
     ${stars}
+    ${constellations}
+    ${shootingStars}
 
-    <!-- Subtle astronomical / physics orbital geometry -->
-    <g opacity="${mode === 'dark' ? '0.28' : '0.32'}" stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" fill="none">
-      <ellipse cx="600" cy="152" rx="310" ry="102" stroke-width="1" stroke-dasharray="5 8" transform="rotate(-8 600 152)"/>
-      <ellipse cx="600" cy="152" rx="236" ry="78" stroke-width="1" transform="rotate(11 600 152)"/>
-      <circle cx="600" cy="152" r="126" stroke-width="0.9" stroke-dasharray="2 6"/>
+    <!-- Celestial Astrolabe / Physics Orbital Geometry -->
+    <g opacity="${mode === 'dark' ? '0.32' : '0.35'}" stroke="${mode === 'dark' ? '#e5be67' : '#9a6b19'}" fill="none">
+      <ellipse cx="600" cy="162" rx="330" ry="108" stroke-width="1" stroke-dasharray="5 8" transform="rotate(-8 600 162)"/>
+      <ellipse cx="600" cy="162" rx="250" ry="82" stroke-width="1" transform="rotate(11 600 162)"/>
+      <circle cx="600" cy="162" r="140" stroke-width="0.9" stroke-dasharray="2 6"/>
+      <g class="${animated ? 'orbit-rev' : ''}">
+        ${ticks}
+      </g>
       <g class="${animated ? 'orbit' : ''}">
-        <circle cx="600" cy="26" r="3.6" fill="${mode === 'dark' ? '#fff1c2' : '#9a6b19'}"/>
-        <circle cx="600" cy="278" r="2.6" fill="${mode === 'dark' ? '#e5be67' : '#b38632'}"/>
-        <circle cx="474" cy="152" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+        <circle cx="600" cy="22" r="4" fill="${mode === 'dark' ? '#fff1c2' : '#9a6b19'}"/>
+        <circle cx="600" cy="302" r="2.8" fill="${mode === 'dark' ? '#e5be67' : '#b38632'}"/>
+        <circle cx="460" cy="162" r="2.4" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
       </g>
       <g class="${animated ? 'orbit-rev' : ''}">
-        <circle cx="726" cy="152" r="2.8" fill="${mode === 'dark' ? '#38bdf8' : '#b38632'}" opacity="0.85"/>
-        <circle cx="600" cy="52" r="1.8" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
+        <circle cx="740" cy="162" r="3" fill="${mode === 'dark' ? '#38bdf8' : '#b38632'}" opacity="0.9"/>
+        <circle cx="600" cy="54" r="2" fill="${mode === 'dark' ? '#f3d58d' : '#9a6b19'}"/>
       </g>
     </g>
 
@@ -311,9 +372,16 @@ async function renderHero(config, t, mode, animated = true) {
     ${windows}
     ${embers}
 
-    <!-- Foreground hill & atmospheric mist -->
-    <path d="M0 272 Q180 238 390 264 Q610 288 820 260 Q1020 236 1200 264 L1200 310 L0 310 Z" fill="${mtnNear}"/>
-    <rect x="0" y="185" width="${W}" height="125" fill="url(#mist)"/>
+    <!-- Foreground hill & drifting atmospheric mist -->
+    <path d="M0 288 Q180 250 390 278 Q610 304 820 272 Q1020 248 1200 278 L1200 330 L0 330 Z" fill="${mtnNear}"/>
+    <g class="${animated ? 'mist-drift' : ''}">
+      <ellipse cx="260" cy="296" rx="340" ry="38" fill="${mode === 'dark' ? '#1b263b' : '#fff8ea'}" opacity="0.32"/>
+      <ellipse cx="920" cy="292" rx="360" ry="42" fill="${mode === 'dark' ? '#1b263b' : '#fff8ea'}" opacity="0.28"/>
+    </g>
+    <rect x="0" y="198" width="${W}" height="132" fill="url(#mist)"/>
+
+    <!-- Specular top gold rim -->
+    <rect x="140" y="2" width="920" height="1.5" fill="url(#goldRule)" opacity="0.85"/>
 
     <!-- Diagonal gold sheen sweep -->
     ${animated ? `<rect x="0" y="0" width="110" height="${H}" fill="${mode === 'dark' ? '#f3d58d' : '#ffffff'}" class="sweep" pointer-events="none"/>` : ''}
@@ -501,9 +569,9 @@ async function renderTopRow(config, gh, t, mode, animated = true) {
 }
 
 // ---------------------------------------------------------------------------
-// 3. TECH STACK CARD (9 x 2 crisp icon tiles)
+// 3. TECH STACK CARD (9 x 2 crisp icon tiles with subtle staggered glow)
 // ---------------------------------------------------------------------------
-async function renderTechStack(config, t, mode) {
+async function renderTechStack(config, t, mode, animated = true) {
   const W = 1200;
   const cols = 9;
   const rows = Math.ceil(config.techStack.length / cols);
@@ -511,12 +579,12 @@ async function renderTechStack(config, t, mode) {
   const padTop = 60;
   const gap = 12;
   const tileW = (W - padX * 2 - gap * (cols - 1)) / cols;
-  const tileH = 74;
+  const tileH = 76;
   const H = padTop + rows * tileH + (rows - 1) * gap + 22;
 
   const allText = '> tech_stack ' + config.techStack.map((i) => i.name).join(' ');
   const fonts = [
-    await fontFaceCss('JetBrains Mono', 600, 'mono600', '> tech_stack'),
+    await fontFaceCss('JetBrains Mono', 600, 'mono600', '> tech_stack tools'),
     await fontFaceCss('Inter', 600, 'inter600', allText)
   ].join('\n');
 
@@ -528,19 +596,26 @@ async function renderTechStack(config, t, mode) {
       const ty = padTop + r * (tileH + gap);
       const icon = getIcon(item.slug);
       const fill = readableIconColor(icon.hex, mode, t.gold);
+      const delay = ((idx * 0.22) % 3.6).toFixed(2);
 
       return `<g>
-        <rect x="${tx}" y="${ty}" width="${tileW}" height="${tileH}" rx="8" fill="${t.tileBg}" stroke="${t.borderSoft}" stroke-width="1.2"/>
-        <g transform="translate(${tx + tileW / 2 - 13}, ${ty + 13}) scale(${26 / 24})">
+        <rect x="${tx}" y="${ty}" width="${tileW}" height="${tileH}" rx="9" fill="${t.tileBg}" stroke="${t.borderSoft}" stroke-width="1.2"/>
+        <line x1="${tx + 12}" y1="${ty + 0.8}" x2="${tx + tileW - 12}" y2="${ty + 0.8}" stroke="${fill}" stroke-width="1.2" opacity="${animated ? '0.6' : '0.35'}"${animated ? ` class="tileGlow" style="--d:${delay}s"` : ''}/>
+        <g transform="translate(${tx + tileW / 2 - 13}, ${ty + 14}) scale(${26 / 24})"${animated ? ` class="tileBob" style="--d:${delay}s"` : ''}>
           <path d="${icon.path}" fill="${fill}"/>
         </g>
-        <text x="${tx + tileW / 2}" y="${ty + 59}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="${mode === 'dark' ? '#cbd5e1' : '#3a2d1c'}">${esc(item.name)}</text>
+        <text x="${tx + tileW / 2}" y="${ty + 60}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="${mode === 'dark' ? '#cbd5e1' : '#3a2d1c'}">${esc(item.name)}</text>
       </g>`;
     })
     .join('\n');
 
+  const anim = animated
+    ? `.tileGlow { animation: tg 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes tg { 0%,100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+       .tileBob { animation: tb 4.2s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes tb { 0%,100% { opacity: 0.86; } 50% { opacity: 1; } }`
+    : '';
+
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tech stack">
-  <defs><style>${fonts}</style></defs>
+  <defs><style>${fonts}${anim}</style></defs>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.6"/>
   <path d="M1 11 A10 10 0 0 1 11 1 L${W - 11} 1 A10 10 0 0 1 ${W - 1} 11 L${W - 1} 42 L1 42 Z" fill="${t.headerBg}"/>
   <line x1="1" y1="42" x2="${W - 1}" y2="42" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
@@ -720,11 +795,20 @@ async function renderActivity(gh, t, mode, animated = true) {
     <text x="${legendX + 5 * 16 + 6}" y="${legendY + 10}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">More</text>`;
 
   const litCss = animated
-    ? `.lit { animation: lit 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes lit { 0%,100% { opacity: 0.72; } 50% { opacity: 1; } }`
+    ? `.lit { animation: lit 3.6s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes lit { 0%,100% { opacity: 0.72; } 50% { opacity: 1; } }
+       .scan { animation: sc 6.4s linear infinite; } @keyframes sc { 0% { transform: translateX(-80px); opacity: 0; } 12% { opacity: 0.22; } 85% { opacity: 0.22; } 100% { transform: translateX(1180px); opacity: 0; } }`
     : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="GitHub contribution heatmap — ${esc(summary)}">
-  <defs><style>${fonts}${litCss}</style></defs>
+  <defs>
+    <style>${fonts}${litCss}</style>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${t.gold}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${t.goldLight}" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="${t.gold}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="heatClip"><rect x="44" y="64" width="${W - 64}" height="156"/></clipPath>
+  </defs>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="${t.cardBg}" stroke="${t.border}" stroke-width="1.6"/>
   <path d="M1 11 A10 10 0 0 1 11 1 L${W - 11} 1 A10 10 0 0 1 ${W - 1} 11 L${W - 1} 42 L1 42 Z" fill="${t.headerBg}"/>
   <line x1="1" y1="42" x2="${W - 1}" y2="42" stroke="${t.border}" stroke-width="1" opacity="0.45"/>
@@ -732,7 +816,10 @@ async function renderActivity(gh, t, mode, animated = true) {
   <text x="${W - 20}" y="27" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="${t.muted}">${esc(summary)}</text>
   ${monthLabels}
   ${dayLabels}
-  ${cells}
+  <g clip-path="url(#heatClip)">
+    ${cells}
+    ${animated ? `<rect x="0" y="64" width="68" height="156" fill="url(#scanBeam)" class="scan" pointer-events="none"/>` : ''}
+  </g>
   <line x1="20" y1="${H - 40}" x2="${W - 20}" y2="${H - 40}" stroke="${t.divider}" stroke-width="1" opacity="0.65"/>
   <text x="22" y="${H - 16}" font-family="JetBrains Mono, monospace" font-size="10.5" fill="${t.faint}">Live from github.com/users/${esc(gh.username)}/contributions</text>
   ${legend}
@@ -765,27 +852,59 @@ async function renderLinkCard(link, t, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 7. FOOTER
+// 7. FOOTER (Mini Fantasy Skyline Silhouette + Pulsing Beacon)
 // ---------------------------------------------------------------------------
 async function renderFooter(config, gh, t, mode, animated = true) {
   const W = 1200;
-  const H = 64;
+  const H = 104;
   const left = `> estate.status --all_systems_nominal`;
   const right = `AUTO-UPDATED VIA GITHUB ACTIONS  ·  @${config.username.toUpperCase()}`;
   const fonts = await fontFaceCss('JetBrains Mono', 600, 'mono600', left + right);
-  const pulse = animated ? ` .pulse { animation: pl 2.2s ease-in-out infinite; } @keyframes pl { 0%,100%{opacity:.45} 50%{opacity:1} }` : '';
+  const pulse = animated
+    ? `.pulse { animation: pl 2.1s ease-in-out infinite; } @keyframes pl { 0%,100%{opacity:.4} 50%{opacity:1} }
+       .win { animation: wn 3.8s ease-in-out infinite; animation-delay: var(--d, 0s); } @keyframes wn { 0%,100%{opacity:.25} 50%{opacity:.95} }
+       .horz { animation: hz 7s ease-in-out infinite; } @keyframes hz { 0% { transform: translateX(-220px); opacity:0; } 35% { opacity:0.85; } 70% { transform: translateX(1200px); opacity:0; } 100% { transform: translateX(1200px); opacity:0; } }`
+    : '';
+
+  // Mini skyline towers across the bottom
+  const heights = [24, 38, 28, 48, 34, 54, 40, 26, 44, 62, 36, 30, 50, 42, 28, 56, 34, 46, 26, 40, 32, 52, 36, 24];
+  let skyline = '';
+  let wins = '';
+  heights.forEach((h, i) => {
+    const bx = i * 50;
+    const bw = 46;
+    const by = H - h;
+    skyline += `<rect x="${bx}" y="${by}" width="${bw}" height="${h}" fill="${mode === 'dark' ? '#080c13' : '#d6c192'}" opacity="${mode === 'dark' ? '0.92' : '0.45'}"/>`;
+    if (h >= 34) {
+      wins += `<rect x="${bx + 12}" y="${by + 10}" width="4" height="5" rx="0.8" fill="#f3d58d" class="${animated ? 'win' : ''}" style="--d:${((i * 0.37) % 4).toFixed(2)}s"/>`;
+      wins += `<rect x="${bx + 28}" y="${by + 18}" width="4" height="5" rx="0.8" fill="#f3d58d" class="${animated ? 'win' : ''}" style="--d:${((i * 0.61) % 4).toFixed(2)}s"/>`;
+    }
+  });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Footer — all systems nominal">
-  <defs><style>${fonts}${pulse}</style></defs>
-  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="${t.headerBg}" stroke="${t.border}" stroke-width="1.4"/>
-  <circle cx="26" cy="32" r="4.5" fill="#22c55e" class="${animated ? 'pulse' : ''}"/>
-  <text x="42" y="37" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="${t.gold}">${esc(left)}</text>
-  <text x="${W - 22}" y="37" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="${t.faint}" letter-spacing="0.8">${esc(right)}</text>
+  <defs>
+    <style>${fonts}${pulse}</style>
+    <linearGradient id="fBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${t.headerBg}"/>
+      <stop offset="100%" stop-color="${mode === 'dark' ? '#0d1320' : '#eadbc0'}"/>
+    </linearGradient>
+    <clipPath id="fClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#fClip)">
+    <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="url(#fBg)"/>
+    ${skyline}
+    ${wins}
+    ${animated ? `<rect x="0" y="1" width="180" height="2" fill="${t.goldLight}" class="horz"/>` : ''}
+    <circle cx="28" cy="30" r="4.5" fill="#22c55e" class="${animated ? 'pulse' : ''}"/>
+    <text x="44" y="35" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600" fill="${t.gold}">${esc(left)}</text>
+    <text x="${W - 22}" y="35" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="${t.faint}" letter-spacing="0.8">${esc(right)}</text>
+  </g>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="10" fill="none" stroke="${t.border}" stroke-width="1.4"/>
 </svg>`;
 }
 
 function pic(name, alt, width, hasStill = false) {
-  const v = '?v=2';
+  const v = '?v=3';
   const stillSources = hasStill
     ? `  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="cards/${name}-dark-still.svg${v}" />\n` +
       `  <source media="(prefers-reduced-motion: reduce)" srcset="cards/${name}-light-still.svg${v}" />\n`
