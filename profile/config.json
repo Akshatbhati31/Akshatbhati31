@@ -1,0 +1,212 @@
+{
+  "name": "Akshat",
+  "fullName": "Akshat Bhati",
+  "username": "Akshatbhati31",
+  "tagline": "Engineering Physics @ DTU  ·  AI Systems  ·  Estate Builder",
+  "institution": "DTU",
+  "about": [
+    {
+      "prefix": ">",
+      "text": "Engineering Physics student at DTU.",
+      "highlights": ["DTU"]
+    },
+    {
+      "prefix": ">",
+      "text": "I build end-to-end systems that combine AI, data and real-world impact.",
+      "highlights": ["AI", "real-world impact"]
+    },
+    {
+      "prefix": ">",
+      "text": "Turn ideas into deployed, scalable products.",
+      "highlights": []
+    },
+    {
+      "prefix": ">",
+      "text": "Exploring AI/ML, geospatial intelligence and full product lifecycles.",
+      "highlights": ["AI/ML", "geospatial intelligence"]
+    }
+  ],
+  "quests": [
+    {
+      "title": "NEXUS SENTINEL",
+      "desc": "Anomaly detection & system reliability",
+      "done": true
+    },
+    {
+      "title": "Heatmap AI",
+      "desc": "Geospatial ML for urban insights",
+      "done": true
+    },
+    {
+      "title": "Campus Meals",
+      "desc": "Campus food ecosystem with Swiggy MCP",
+      "done": true
+    },
+    {
+      "title": "DyslexiMate",
+      "desc": "Reading support for children with dyslexia",
+      "done": false
+    },
+    {
+      "title": "FarmProof",
+      "desc": "Crop insurance for farmers (PMFBY)",
+      "done": false
+    }
+  ],
+  "techStack": [
+    { "name": "Python", "slug": "python" },
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "React", "slug": "react" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "FastAPI", "slug": "fastapi" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "Drizzle", "slug": "drizzle" },
+    { "name": "Supabase", "slug": "supabase" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "Git", "slug": "git" },
+    { "name": "Vercel", "slug": "vercel" },
+    { "name": "XGBoost", "slug": "xgboost" },
+    { "name": "scikit-learn", "slug": "scikitlearn" },
+    { "name": "PyTorch", "slug": "pytorch" },
+    { "name": "pandas", "slug": "pandas" },
+    { "name": "NumPy", "slug": "numpy" },
+    { "name": "OpenAI", "slug": "openai" }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "NEXUS SENTINEL",
+      "icon": "shield",
+      "accent": "#38bdf8",
+      "url": "https://github.com/Akshatbhati31/nexus-omniverse",
+      "statusLabel": "Live System",
+      "description": "Anomaly detection & system reliability monitoring platform with real-time alerts and automated health telemetry.",
+      "tags": ["FastAPI", "PostgreSQL", "ML"]
+    },
+    {
+      "id": "project-2",
+      "name": "Heatmap AI",
+      "icon": "map",
+      "accent": "#fb7185",
+      "url": "https://github.com/Akshatbhati31/Heatmap-AI",
+      "statusLabel": "Public Repo",
+      "description": "Geospatial ML pipeline for urban insights and predictive spatial intelligence across Delhi.",
+      "tags": ["Python", "XGBoost", "GIS"]
+    },
+    {
+      "id": "project-3",
+      "name": "Campus Meals",
+      "icon": "utensils",
+      "accent": "#fbbf24",
+      "url": "https://github.com/Akshatbhati31",
+      "statusLabel": "Ecosystem",
+      "description": "Campus food ordering and meal ecosystem integrated with Swiggy MCP for seamless student workflows.",
+      "tags": ["Node.js", "React", "MCP"]
+    },
+    {
+      "id": "project-4",
+      "name": "DyslexiMate",
+      "icon": "book",
+      "accent": "#7dd3fc",
+      "url": "https://github.com/Akshatbhati31",
+      "statusLabel": "Active Quest",
+      "description": "AI-assisted reading and literacy support platform designed for children with dyslexia.",
+      "tags": ["React", "Supabase", "AI"]
+    }
+  ],
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "in/akshatbhati",
+      "url": "https://linkedin.com/in/akshatbhati",
+      "icon": "linkedin",
+      "accent": "#0a66c2"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "@Akshatbhati31",
+      "url": "https://github.com/Akshatbhati31",
+      "icon": "github",
+      "accent": "#e5be67"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "value": "akshatbhati31@gmail.com",
+      "url": "mailto:akshatbhati31@gmail.com",
+      "icon": "mail",
+      "accent": "#f3d58d"
+    },
+    {
+      "id": "x",
+      "label": "X / Twitter",
+      "value": "@AkshatBhati",
+      "url": "https://x.com/AkshatBhati",
+      "icon": "x",
+      "accent": "#e2e8f0"
+    }
+  ],
+  "themes": {
+    "dark": {
+      "bg": "#090d14",
+      "cardBg": "#0d1117",
+      "headerBg": "#111827",
+      "tileBg": "#111827",
+      "border": "#d4a853",
+      "borderSoft": "#4f4024",
+      "divider": "#1e293b",
+      "text": "#f1f5f9",
+      "muted": "#94a3b8",
+      "faint": "#64748b",
+      "gold": "#e5be67",
+      "goldLight": "#f3d58d",
+      "goldDeep": "#b38632",
+      "parchmentTop": "#f5e8cc",
+      "parchmentMid": "#e6cfa0",
+      "parchmentBot": "#d9bc86",
+      "parchmentBorder": "#8c6223",
+      "parchmentInk": "#2d1d0c",
+      "parchmentMuted": "#5c3f1d",
+      "wax": "#991b1b",
+      "waxBorder": "#450a0a",
+      "tagBg": "#161f2e",
+      "tagBorder": "#2c3a4f",
+      "tagText": "#e2e8f0",
+      "checkDone": "#047857",
+      "checkOpenBg": "#f5ecd7",
+      "squares": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+    },
+    "light": {
+      "bg": "#f6f2e8",
+      "cardBg": "#fffcf5",
+      "headerBg": "#f3ead6",
+      "tileBg": "#fbf7ec",
+      "border": "#b38632",
+      "borderSoft": "#d6c192",
+      "divider": "#e5dac0",
+      "text": "#1f1912",
+      "muted": "#5c4d3a",
+      "faint": "#7d6d56",
+      "gold": "#9a6b19",
+      "goldLight": "#7a520e",
+      "goldDeep": "#b38632",
+      "parchmentTop": "#f8eed7",
+      "parchmentMid": "#ebd6aa",
+      "parchmentBot": "#dec188",
+      "parchmentBorder": "#8c6223",
+      "parchmentInk": "#2a1b0b",
+      "parchmentMuted": "#5e4120",
+      "wax": "#991b1b",
+      "waxBorder": "#450a0a",
+      "tagBg": "#f3ead6",
+      "tagBorder": "#d6c192",
+      "tagText": "#3b2c1a",
+      "checkDone": "#047857",
+      "checkOpenBg": "#fff9eb",
+      "squares": ["#ebe4d3", "#a7e2be", "#4ac26b", "#1a7f37", "#116329"]
+    }
+  }
+}
