@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: '0 3 * * *'
   workflow_dispatch:
-  push:
-    paths:
-      - 'profile/config.json'
-      - 'profile/render.mjs'
-      - 'profile/fetch.mjs'
 
 permissions:
   contents: write

@@ -7,79 +7,23 @@
   "about": [
     {
       "prefix": ">",
-      "text": "Engineering Physics student at DTU.",
+      "text": "Engineering Physics student at DTU, New Delhi.",
       "highlights": ["DTU"]
     },
     {
       "prefix": ">",
-      "text": "I build end-to-end systems that combine AI, data and real-world impact.",
+      "text": "Building end-to-end systems combining AI, geospatial data and real-world impact.",
       "highlights": ["AI", "real-world impact"]
     },
     {
       "prefix": ">",
-      "text": "Turn ideas into deployed, scalable products.",
-      "highlights": []
+      "text": "Turning ideas into deployed, full-stack products.",
+      "highlights": ["deployed"]
     },
     {
       "prefix": ">",
-      "text": "Exploring AI/ML, geospatial intelligence and full product lifecycles.",
-      "highlights": ["AI/ML", "geospatial intelligence"]
-    }
-  ],
-  "quests": [
-    {
-      "title": "Heatmap-AI",
-      "desc": "Geospatial ML for urban insights",
-      "lang": "Python",
-      "accent": "#38bdf8",
-      "status": "LIVE",
-      "stars": 0,
-      "done": true
-    },
-    {
-      "title": "CivicOS",
-      "desc": "AI city intelligence & infrastructure",
-      "lang": "TypeScript",
-      "accent": "#a78bfa",
-      "status": "ACTIVE",
-      "stars": 0,
-      "done": true
-    },
-    {
-      "title": "nexus-omniverse",
-      "desc": "Multi-system AI & reliability hub",
-      "lang": "TypeScript",
-      "accent": "#f3d58d",
-      "status": "STARRED",
-      "stars": 1,
-      "done": true
-    },
-    {
-      "title": "retina-ai-dashboard",
-      "desc": "Medical AI retinal imaging dashboard",
-      "lang": "Python",
-      "accent": "#fb7185",
-      "status": "SHIPPED",
-      "stars": 0,
-      "done": true
-    },
-    {
-      "title": "Sharanga",
-      "desc": "Systems & TypeScript engineering",
-      "lang": "TypeScript",
-      "accent": "#34d399",
-      "status": "ACTIVE",
-      "stars": 0,
-      "done": false
-    },
-    {
-      "title": "house-plan",
-      "desc": "Interactive floor-plan web studio",
-      "lang": "TypeScript",
-      "accent": "#fbbf24",
-      "status": "BUILDING",
-      "stars": 0,
-      "done": false
+      "text": "5 of 6 original repos live in production on Vercel.",
+      "highlights": ["5 of 6"]
     }
   ],
   "techStack": [
@@ -102,43 +46,75 @@
   "projects": [
     {
       "id": "project-1",
-      "name": "NEXUS SENTINEL",
-      "icon": "shield",
-      "accent": "#38bdf8",
+      "name": "NEXUS // OMNIVERSE",
+      "repo": "nexus-omniverse",
+      "icon": "globe",
+      "accent": "#f3d58d",
       "url": "https://github.com/Akshatbhati31/nexus-omniverse",
-      "statusLabel": "Live System",
-      "description": "Anomaly detection & system reliability monitoring platform with real-time alerts and automated health telemetry.",
-      "tags": ["FastAPI", "PostgreSQL", "ML"]
+      "liveUrl": "https://nexus-omniverse-iota.vercel.app",
+      "statusLabel": "★ 1 · Live",
+      "description": "Unified 3D geospatial, incident management and city operations platform with RBAC.",
+      "tags": ["TypeScript", "PLpgSQL", "3D GIS"]
     },
     {
       "id": "project-2",
-      "name": "Heatmap AI",
-      "icon": "map",
+      "name": "HEATMAP AI",
+      "repo": "Heatmap-AI",
+      "icon": "flame",
       "accent": "#fb7185",
       "url": "https://github.com/Akshatbhati31/Heatmap-AI",
-      "statusLabel": "Public Repo",
-      "description": "Geospatial ML pipeline for urban insights and predictive spatial intelligence across Delhi.",
-      "tags": ["Python", "XGBoost", "GIS"]
+      "liveUrl": "https://heatmap-ai-beta.vercel.app",
+      "statusLabel": "Live · Vercel",
+      "description": "Urban Heat Island analysis and cooling recommendation engine with AI-assisted explanations.",
+      "tags": ["Python", "JavaScript", "Docker"]
     },
     {
       "id": "project-3",
-      "name": "Campus Meals",
-      "icon": "utensils",
-      "accent": "#fbbf24",
-      "url": "https://github.com/Akshatbhati31",
-      "statusLabel": "Ecosystem",
-      "description": "Campus food ordering and meal ecosystem integrated with Swiggy MCP for seamless student workflows.",
-      "tags": ["Node.js", "React", "MCP"]
+      "name": "URBANTIQ",
+      "repo": "CivicOS",
+      "icon": "building",
+      "accent": "#a78bfa",
+      "url": "https://github.com/Akshatbhati31/CivicOS",
+      "liveUrl": "https://civicos-frontend-zeta.vercel.app/",
+      "statusLabel": "Live · Vercel",
+      "description": "AI city maintenance platform turning citizen reports into prioritized infrastructure work.",
+      "tags": ["TypeScript", "Python", "Civic AI"]
     },
     {
       "id": "project-4",
       "name": "DyslexiMate",
+      "repo": "Sharanga",
       "icon": "book",
-      "accent": "#7dd3fc",
-      "url": "https://github.com/Akshatbhati31",
-      "statusLabel": "Active Quest",
-      "description": "AI-assisted reading and literacy support platform designed for children with dyslexia.",
-      "tags": ["React", "Supabase", "AI"]
+      "accent": "#38bdf8",
+      "url": "https://github.com/Akshatbhati31/Sharanga",
+      "liveUrl": "https://sharanga.vercel.app/",
+      "statusLabel": "Live · Vercel",
+      "description": "Personalized AI reading, phonics, spelling and vocabulary practice for dyslexic kids.",
+      "tags": ["TypeScript", "PLpgSQL", "EdTech"]
+    },
+    {
+      "id": "project-5",
+      "name": "Bhoomi Studio",
+      "repo": "house-plan",
+      "icon": "home",
+      "accent": "#fbbf24",
+      "url": "https://github.com/Akshatbhati31/house-plan",
+      "liveUrl": "https://house-plan-three.vercel.app",
+      "statusLabel": "Live · Vercel",
+      "description": "Interactive 2D floor planning, multi-storey 3D visualisation and construction cost estimation.",
+      "tags": ["TypeScript", "3D CAD", "CSS"]
+    },
+    {
+      "id": "project-6",
+      "name": "Retina AI Dashboard",
+      "repo": "retina-ai-dashboard",
+      "icon": "eye",
+      "accent": "#34d399",
+      "url": "https://github.com/Akshatbhati31/retina-ai-dashboard",
+      "liveUrl": null,
+      "statusLabel": "Python Repo",
+      "description": "AI-powered retinal imaging analytics dashboard for clinical screening and visual exploration.",
+      "tags": ["Python", "Medical AI", "Dashboard"]
     }
   ],
   "links": [
@@ -148,7 +124,7 @@
       "value": "in/akshatbhati",
       "url": "https://linkedin.com/in/akshatbhati",
       "icon": "linkedin",
-      "accent": "#0a66c2"
+      "accent": "#38bdf8"
     },
     {
       "id": "github",
@@ -177,61 +153,45 @@
   ],
   "themes": {
     "dark": {
-      "bg": "#090d14",
-      "cardBg": "#0d1117",
+      "bg": "#080c14",
+      "cardBg": "#0d121c",
       "headerBg": "#111827",
-      "tileBg": "#111827",
+      "tileBg": "#101725",
       "border": "#d4a853",
-      "borderSoft": "#4f4024",
-      "divider": "#1e293b",
-      "text": "#f1f5f9",
-      "muted": "#94a3b8",
-      "faint": "#64748b",
+      "borderSoft": "#3d3320",
+      "divider": "#1d2638",
+      "text": "#f5f0e4",
+      "muted": "#9aa5b8",
+      "faint": "#6b7689",
       "gold": "#e5be67",
-      "goldLight": "#f3d58d",
+      "goldLight": "#f6de9e",
       "goldDeep": "#b38632",
-      "parchmentTop": "#f5e8cc",
-      "parchmentMid": "#e6cfa0",
-      "parchmentBot": "#d9bc86",
-      "parchmentBorder": "#8c6223",
-      "parchmentInk": "#2d1d0c",
-      "parchmentMuted": "#5c3f1d",
       "wax": "#991b1b",
       "waxBorder": "#450a0a",
-      "tagBg": "#161f2e",
-      "tagBorder": "#2c3a4f",
+      "tagBg": "#151e2e",
+      "tagBorder": "#28354c",
       "tagText": "#e2e8f0",
-      "checkDone": "#047857",
-      "checkOpenBg": "#f5ecd7",
       "squares": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     },
     "light": {
-      "bg": "#f6f2e8",
-      "cardBg": "#fffcf5",
-      "headerBg": "#f3ead6",
-      "tileBg": "#fbf7ec",
-      "border": "#b38632",
-      "borderSoft": "#d6c192",
-      "divider": "#e5dac0",
+      "bg": "#f7f3ea",
+      "cardBg": "#fffdf8",
+      "headerBg": "#f2e9d6",
+      "tileBg": "#faf5e9",
+      "border": "#b08430",
+      "borderSoft": "#d8c499",
+      "divider": "#e6dcc5",
       "text": "#1f1912",
-      "muted": "#5c4d3a",
+      "muted": "#5c4e3b",
       "faint": "#7d6d56",
       "gold": "#9a6b19",
       "goldLight": "#7a520e",
-      "goldDeep": "#b38632",
-      "parchmentTop": "#f8eed7",
-      "parchmentMid": "#ebd6aa",
-      "parchmentBot": "#dec188",
-      "parchmentBorder": "#8c6223",
-      "parchmentInk": "#2a1b0b",
-      "parchmentMuted": "#5e4120",
+      "goldDeep": "#b08430",
       "wax": "#991b1b",
       "waxBorder": "#450a0a",
       "tagBg": "#f3ead6",
       "tagBorder": "#d6c192",
       "tagText": "#3b2c1a",
-      "checkDone": "#047857",
-      "checkOpenBg": "#fff9eb",
       "squares": ["#ebe4d3", "#a7e2be", "#4ac26b", "#1a7f37", "#116329"]
     }
   }

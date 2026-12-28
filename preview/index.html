@@ -12,9 +12,10 @@
     .toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; background: var(--bar); border-bottom: 1px solid var(--border); font-size: 13px; }
     .btn { cursor: pointer; padding: 6px 14px; border-radius: 6px; border: 1px solid #d4a853; background: transparent; color: #e5be67; font-weight: 600; }
     body.light .btn { color: #7a520e; border-color: #b38632; }
-    .wrap { max-width: 960px; margin: 28px auto; padding: 24px; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; }
+    .wrap { max-width: 920px; margin: 24px auto; padding: 20px; border: 1px solid var(--border); border-radius: 10px; display: flex; flex-direction: column; gap: 12px; }
     .row { display: flex; justify-content: space-between; gap: 12px; }
-    .row a { display: block; flex: 1; }
+    .row a { display: block; flex: 1; min-width: 0; }
+    .row > img { flex: 1; min-width: 0; }
     img { width: 100%; height: auto; display: block; }
   </style>
 </head>
@@ -25,21 +26,25 @@
   </div>
   <main class="wrap">
     <img data-card="hero" alt="Hero Banner" />
-    <img data-card="quests" alt="Current Quests" />
     <div class="row">
-      <img data-card="about" alt="About Me" style="flex:1;min-width:0;" />
-      <img data-card="stats" alt="GitHub Stats" style="flex:1;min-width:0;" />
+      <img data-card="about" alt="About Me" />
+      <img data-card="stats" alt="GitHub Stats" />
+    </div>
+    <img data-card="languages" alt="Language Breakdown" />
+    <img data-card="projects-heading" alt="Featured Work" />
+    <div class="row">
+      <a href="https://github.com/Akshatbhati31/nexus-omniverse" target="_blank"><img data-card="project-1" alt="NEXUS // OMNIVERSE" /></a>
+      <a href="https://github.com/Akshatbhati31/Heatmap-AI" target="_blank"><img data-card="project-2" alt="HEATMAP AI" /></a>
+    </div>
+    <div class="row">
+      <a href="https://github.com/Akshatbhati31/CivicOS" target="_blank"><img data-card="project-3" alt="URBANTIQ" /></a>
+      <a href="https://github.com/Akshatbhati31/Sharanga" target="_blank"><img data-card="project-4" alt="DyslexiMate" /></a>
+    </div>
+    <div class="row">
+      <a href="https://github.com/Akshatbhati31/house-plan" target="_blank"><img data-card="project-5" alt="Bhoomi Studio" /></a>
+      <a href="https://github.com/Akshatbhati31/retina-ai-dashboard" target="_blank"><img data-card="project-6" alt="Retina AI Dashboard" /></a>
     </div>
     <img data-card="tech-stack" alt="Tech Stack" />
-    <img data-card="projects-heading" alt="Featured Projects" />
-    <div class="row">
-      <a href="https://github.com/Akshatbhati31/nexus-omniverse" target="_blank"><img data-card="project-1" alt="NEXUS SENTINEL" /></a>
-      <a href="https://github.com/Akshatbhati31/Heatmap-AI" target="_blank"><img data-card="project-2" alt="Heatmap AI" /></a>
-    </div>
-    <div class="row">
-      <a href="https://github.com/Akshatbhati31" target="_blank"><img data-card="project-3" alt="Campus Meals" /></a>
-      <a href="https://github.com/Akshatbhati31" target="_blank"><img data-card="project-4" alt="DyslexiMate" /></a>
-    </div>
     <img data-card="activity" alt="GitHub Activity" />
     <div class="row">
       <a href="https://linkedin.com/in/akshatbhati" target="_blank"><img data-card="link-linkedin" alt="LinkedIn" /></a>
@@ -50,7 +55,8 @@
     <img data-card="footer" alt="Footer" />
   </main>
   <script>
-    let mode = 'dark';
+    const params = new URLSearchParams(location.search);
+    let mode = params.get('mode') === 'light' ? 'light' : 'dark';
     const apply = () => {
       document.body.classList.toggle('light', mode === 'light');
       document.getElementById('toggle').textContent = mode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';

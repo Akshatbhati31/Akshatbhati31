@@ -160,20 +160,41 @@ async function main() {
 
   const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
   const totalForks = repos.reduce((sum, r) => sum + (r.forks_count || 0), 0);
-  const languages = {};
-  for (const r of repos) {
-    if (r.language) languages[r.language] = (languages[r.language] || 0) + 1;
+
+  // Aggregate real language bytes across original (non-fork, non-profile) repos
+  const langBytes = {};
+  const projectRepos = repos.filter((r) => !r.fork && r.name !== username);
+  for (const r of projectRepos) {
+    try {
+      const lb = await fetchJson(`https://api.github.com/repos/${username}/${r.name}/languages`);
+      for (const [lang, bytes] of Object.entries(lb)) {
+        langBytes[lang] = (langBytes[lang] || 0) + bytes;
+      }
+    } catch {
+      if (r.language) langBytes[r.language] = (langBytes[r.language] || 0) + 1;
+    }
   }
+  const totalBytes = Object.values(langBytes).reduce((a, b) => a + b, 0) || 1;
+  const languageBreakdown = Object.entries(langBytes)
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, bytes]) => ({
+      name,
+      bytes,
+      pct: Number(((bytes / totalBytes) * 100).toFixed(1))
+    }));
 
   const payload = {
     fetchedAt: new Date().toISOString(),
     username,
     publicRepos: user.public_repos ?? repos.length,
+    originalRepos: projectRepos.length,
+    liveDeployments: projectRepos.filter((r) => r.homepage && r.homepage.trim().length > 0).length,
     followers: user.followers ?? 0,
     following: user.following ?? 0,
     totalStars,
     totalForks,
-    languages,
+    languages: langBytes,
+    languageBreakdown,
     totalContributions: contributions.totalContributions,
     currentStreak: contributions.currentStreak,
     longestStreak: contributions.longestStreak,

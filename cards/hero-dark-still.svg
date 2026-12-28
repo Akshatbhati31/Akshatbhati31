@@ -61,7 +61,6 @@
   
     
 
-    <!-- Astrolabe / Physics Orbital Geometry -->
     <g opacity="0.32" stroke="#e5be67" fill="none">
       <ellipse cx="600" cy="178" rx="360" ry="118" stroke-width="1" stroke-dasharray="5 8" transform="rotate(-8 600 178)"/>
       <ellipse cx="600" cy="178" rx="276" ry="90" stroke-width="1" transform="rotate(11 600 178)"/>
@@ -79,7 +78,7 @@
 
     <circle cx="600" cy="166" r="210" fill="url(#moonGlow)"/>
 
-    <!-- True-masked Crescent Moon placed cleanly on far right (zero overlap with SCALE!) -->
+    <!-- True-masked Crescent Moon cleanly on the far right -->
     <circle cx="1084" cy="78" r="64" fill="url(#crescentHalo)"/>
     <circle cx="1084" cy="78" r="25" fill="#fae3a3" mask="url(#crescentMask)" opacity="0.92"/>
 
@@ -133,6 +132,7 @@
       <text x="600" y="92" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" letter-spacing="2.6" fill="#e5be67">ESTATE OF @AKSHATBHATI31  ·  BUILD · SHIP · SCALE</text>
       <text x="600" y="206" font-family="Cinzel, Georgia, serif" font-size="118" font-weight="900" letter-spacing="14" fill="url(#goldTitle)" filter="url(#goldShadow)">AKSHAT</text>
       <rect x="330" y="228" width="540" height="2" fill="url(#goldRule)"/>
+      
       <text x="600" y="268" font-family="JetBrains Mono, monospace" font-size="20.5" font-weight="600" letter-spacing="1.2" fill="#e2e8f0">Engineering Physics @ DTU  ·  AI Systems  ·  Estate Builder</text>
     </g>
   </g>
