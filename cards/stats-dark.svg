@@ -29,7 +29,7 @@
         <line x1="24" y1="243" x2="566" y2="243" stroke="#1d2638" stroke-width="1"/>
 <circle cx="34" cy="274" r="5.8" fill="#f97316" class="pulse" style="--d:1.2s"/>
         <text x="54" y="280" font-family="JetBrains Mono, monospace" font-size="18.5" fill="#cbd5e1">Current Streak</text>
-        <text x="566" y="280" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="21" font-weight="600" fill="#f6de9e">4 days</text>
+        <text x="566" y="280" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="21" font-weight="600" fill="#f6de9e">0 days</text>
         <line x1="24" y1="303" x2="566" y2="303" stroke="#1d2638" stroke-width="1"/>
 <circle cx="34" cy="334" r="5.8" fill="#f6de9e" class="pulse" style="--d:1.6s"/>
         <text x="54" y="340" font-family="JetBrains Mono, monospace" font-size="18.5" fill="#cbd5e1">Total Stars</text>
